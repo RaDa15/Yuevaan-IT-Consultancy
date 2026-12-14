@@ -462,6 +462,7 @@ h3 {
   z-index: 1;
   background: linear-gradient(150deg, var(--hero-glass-edge-a), var(--hero-glass-edge-b) 45%, var(--hero-glass-edge-b) 65%, var(--hero-glass-edge-a));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
