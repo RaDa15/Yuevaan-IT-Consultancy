@@ -1,5 +1,4 @@
 /* Yuevaan IT Consultancy — interactions
-   0. Brand preloader dismissal
    1. Mobile navigation toggle, sticky header & theme toggle
    2. Scroll reveal, stats counter & hero network canvas
    3. Client ticker seamless loop
@@ -91,8 +90,7 @@ if (nav && 'IntersectionObserver' in window) {
   }
 }
 
-/* ---------- 2. preloader, scroll reveal & stats counting ---------- */
-const preloader = document.getElementById('preloader');
+/* ---------- 2. scroll reveal & stats counting ---------- */
 const revealEls = document.querySelectorAll('.reveal');
 const countEls = document.querySelectorAll('[data-count]');
 
@@ -310,39 +308,8 @@ if (servicesStage) {
   }
 }
 
-if (preloader && !reduceMotion) {
-  const startStamp = performance.now();
-  const minDisplayMs = 600;
-  let dismissed = false;
-
-  const dismissPreloader = () => {
-    if (dismissed) return;
-    dismissed = true;
-    const elapsed = performance.now() - startStamp;
-    const wait = Math.max(0, minDisplayMs - elapsed);
-
-    setTimeout(() => {
-      preloader.classList.add('is-hidden');
-      initRevealAndCounters();
-      initServicesMotion();
-      window.dispatchEvent(new Event('hero:ready'));
-      setTimeout(() => preloader.remove(), 650);
-    }, wait);
-  };
-
-  if (document.readyState === 'complete') {
-    dismissPreloader();
-  } else {
-    window.addEventListener('load', dismissPreloader, { once: true });
-    // Fallback so slow third-party embeds never block the user
-    setTimeout(dismissPreloader, 1400);
-  }
-} else {
-  if (preloader) preloader.classList.add('is-hidden');
-  initRevealAndCounters();
-  initServicesMotion();
-  window.dispatchEvent(new Event('hero:ready'));
-}
+initRevealAndCounters();
+initServicesMotion();
 
 /* ---------- 2b. hero background engine (Bhutan 20-Dzongkhag Network Map + Tech Particles) ---------- */
 (() => {
@@ -1157,10 +1124,6 @@ if (preloader && !reduceMotion) {
     readTheme();
     bakeMap();
     if (!running) render(now, true);
-  });
-  window.addEventListener('hero:ready', () => {
-    mapStart = performance.now() / 1000;
-    resize();
   });
 
   if ('IntersectionObserver' in window) {

@@ -304,6 +304,11 @@ h3 {
   margin-right: auto
 }
 
+.brand picture {
+  display: flex;
+  flex-shrink: 0;
+}
+
 .brand img {
   height: 38px;
   width: 38px;
@@ -662,179 +667,6 @@ h3 {
   margin-top: 0;
 }
 
-/* ---------- preloader (Yuevaan emblem & 4-diamond brand colors) ---------- */
-.preloader {
-  display: none;
-}
-
-html.js .preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--paper);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity .55s var(--ease-out), visibility .55s var(--ease-out), transform .55s var(--ease-out);
-}
-
-html.js .preloader.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: scale(1.03);
-}
-
-.preloader-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-}
-
-.preloader-ring-wrap {
-  position: relative;
-  width: 124px;
-  height: 124px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.preloader-ring {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.preloader-ring-outer {
-  inset: 0;
-  border: 2.5px solid rgba(7, 17, 29, 0.08);
-  border-top-color: var(--logo-blue);
-  border-right-color: var(--logo-green);
-  animation: preSpin 1.35s cubic-bezier(.45, .05, .55, .95) infinite;
-}
-
-.preloader-ring-inner {
-  inset: 10px;
-  border: 2px solid rgba(7, 17, 29, 0.06);
-  border-bottom-color: var(--logo-red);
-  border-left-color: var(--logo-blue);
-  animation: preSpinReverse 1.8s linear infinite;
-}
-
-.preloader-logo {
-  width: 84px;
-  height: 84px;
-  object-fit: contain;
-  background: var(--logo-white);
-  border-radius: 50%;
-  padding: 4px;
-  box-shadow:
-    0 0 0 1px var(--stone-2),
-    0 10px 28px rgba(7, 17, 29, 0.10);
-  animation: prePulse 2s ease-in-out infinite;
-}
-
-.preloader-brand {
-  display: inline-flex;
-  align-items: baseline;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.3em;
-  font-family: var(--display);
-  font-weight: 700;
-  font-stretch: 112%;
-  font-size: 1.16rem;
-  color: var(--ink);
-  text-align: center;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-}
-
-.preloader-brand span {
-  display: inline;
-  font-family: inherit;
-  font-weight: inherit;
-  font-stretch: inherit;
-  font-size: inherit;
-  letter-spacing: inherit;
-  color: var(--logo-blue);
-  text-transform: none;
-  margin-top: 0;
-}
-
-.preloader-diamonds {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 2px;
-}
-
-.p-dia {
-  width: 8px;
-  height: 8px;
-  transform: rotate(45deg);
-  border-radius: 1px;
-  animation: diaWave 1.2s ease-in-out infinite;
-}
-
-.p-dia-blue {
-  background: var(--logo-blue);
-  animation-delay: 0s;
-}
-
-.p-dia-green {
-  background: var(--logo-green);
-  animation-delay: .15s;
-}
-
-.p-dia-red {
-  background: var(--logo-red);
-  animation-delay: .3s;
-}
-
-.p-dia-white {
-  background: var(--ink);
-  animation-delay: .45s;
-}
-
-@keyframes preSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes preSpinReverse {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-@keyframes prePulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.04);
-  }
-}
-
-@keyframes diaWave {
-  0%,
-  100% {
-    opacity: .35;
-    transform: rotate(45deg) scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: rotate(45deg) scale(1.2);
-  }
-}
-
 /* ---------- signature: floating 4-card solutions showcase ---------- */
 .hero-showcase {
   position: relative;
@@ -1052,8 +884,15 @@ html.js .preloader.is-hidden {
   transform: translateX(-50%) translateY(0);
 }
 
+.marq-item picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .marq-item img {
   max-height: 40px;
+  height: auto;
   width: auto;
   object-fit: contain;
   opacity: .72;
@@ -1409,6 +1248,46 @@ main:focus {
   color: var(--logo-blue)
 }
 
+/* ---------- 404 error page ---------- */
+.not-found {
+  min-height: calc(70vh - 74px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(64px, 10vw, 120px) var(--pad);
+}
+
+.not-found-inner {
+  max-width: 560px;
+}
+
+.not-found .not-found-code {
+  font-family: var(--mono);
+  font-size: .85rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--logo-blue);
+  margin: 0 0 16px;
+}
+
+.not-found h1 {
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  margin: 0 0 16px;
+}
+
+.not-found p {
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
 /* ---------- sections ---------- */
 section {
   padding: clamp(44px, 5.5vw, 68px) 0
@@ -1619,6 +1498,12 @@ section {
   padding: 0;
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.proj-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .proj-media img {
@@ -1840,6 +1725,12 @@ section {
   inset: 0;
   background: linear-gradient(180deg, rgba(7, 17, 29, 0) 55%, rgba(7, 17, 29, 0.35) 100%);
   pointer-events: none;
+}
+
+.phase-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .phase-media img {
@@ -2201,6 +2092,11 @@ footer {
   color: var(--logo-blue-bright);
 }
 
+.foot-brand picture {
+  display: flex;
+  flex-shrink: 0;
+}
+
 .foot-brand img {
   height: 38px;
   width: 38px;
@@ -2218,7 +2114,8 @@ footer {
   gap: 40px;
 }
 
-.foot-grid h4 {
+.foot-grid h4,
+.foot-grid .foot-heading {
   font-family: var(--mono);
   font-size: .72rem;
   letter-spacing: .14em;
@@ -2490,10 +2387,6 @@ html.js .phase.reveal:not(.in)::before {
   }
 
   .services-replay {
-    display: none !important
-  }
-
-  html.js .preloader {
     display: none !important
   }
 

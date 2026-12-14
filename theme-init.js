@@ -24,12 +24,12 @@ window.addEventListener(
       const badge = document.createElement('span');
       badge.className = 'client-fallback';
       badge.textContent = fallbackLabel;
-      img.replaceWith(badge);
+      (img.closest('picture') || img).replaceWith(badge);
       return;
     }
 
     if (img.hasAttribute('data-hide-on-error')) {
-      img.style.display = 'none';
+      (img.closest('picture') || img).style.display = 'none';
     }
   },
   true

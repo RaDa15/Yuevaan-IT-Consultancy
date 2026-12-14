@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yuevaan IT Consultancy — Software, cloud and IT infrastructure in Bhutan</title>
+  <title>Software &amp; Cloud Development in Bhutan | Yuevaan IT</title>
   <meta name="description"
-    content="Bhutan-based software company building registries, laboratory systems, mobile apps and AWS cloud platforms for government agencies, UN partners and enterprises. Thimphu, since 2017.">
+    content="Thimphu software company building national registries, LIMS, mobile apps, ERP and AWS cloud systems for Bhutan's ministries, UN agencies and enterprises.">
   <link rel="canonical" href="https://yuevaanconsultancy.bt/">
   <meta name="robots" content="index, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -23,29 +23,26 @@
   <link rel="alternate" hreflang="en-BT" href="https://yuevaanconsultancy.bt/">
   <link rel="alternate" hreflang="x-default" href="https://yuevaanconsultancy.bt/">
 
-  <!-- og:image and twitter:image must be the SAME file. The current live site
-       points them at two different paths and one of them 404s. Replace with a
-       1200x630 branded card, not the bare logo. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yuevaan IT Consultancy">
   <meta property="og:locale" content="en_BT">
   <meta property="og:url" content="https://yuevaanconsultancy.bt/">
-  <meta property="og:title" content="Yuevaan IT Consultancy — Systems for Bhutan">
+  <meta property="og:title" content="Software &amp; Cloud Development in Bhutan | Yuevaan IT">
   <meta property="og:description"
-    content="Registries, laboratory systems, mobile apps and cloud platforms, designed and supported in-country.">
+    content="Thimphu software company building national registries, LIMS, mobile apps, ERP and AWS cloud systems for Bhutan's ministries, UN agencies and enterprises.">
   <meta property="og:image" content="https://yuevaanconsultancy.bt/images/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yuevaan IT Consultancy">
+  <meta property="og:image:alt" content="Yuevaan IT Consultancy — We build the systems Bhutan runs on">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Yuevaan IT Consultancy — Systems for Bhutan">
+  <meta name="twitter:title" content="Software &amp; Cloud Development in Bhutan | Yuevaan IT">
   <meta name="twitter:description"
-    content="Registries, laboratory systems, mobile apps and cloud platforms, designed and supported in-country.">
+    content="Thimphu software company building national registries, LIMS, mobile apps, ERP and AWS cloud systems for Bhutan's ministries, UN agencies and enterprises.">
   <meta name="twitter:image" content="https://yuevaanconsultancy.bt/images/og-default.png">
 
   <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
   <!-- Phase 2: self-host these three families in /fonts and drop the preconnects.
        Google Fonts is a third-party request on every page load. -->
@@ -59,44 +56,101 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 
-  <!-- Replaces the old geo meta tags. sameAs lists only profiles confirmed to
-       resolve — a 404 here weakens the entity association rather than helping it. -->
+  <!-- Linked entity graph (WebSite + ProfessionalService/Organization + GeoCoordinates + Services).
+       sameAs lists only verified live profiles. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Yuevaan IT Consultancy",
-    "url": "https://yuevaanconsultancy.bt/",
-    "logo": "https://yuevaanconsultancy.bt/images/favicon.png",
-    "image": "https://yuevaanconsultancy.bt/images/og-default.png",
-    "description": "Software, cloud and IT infrastructure for institutions in Bhutan.",
-    "foundingDate": "2017",
-    "telephone": "+975-17585383",
-    "email": "info@yuevaanconsultancy.bt",
-    "areaServed": "BT",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "NPPF Building, Rabten Lam, Block A, Site A, 2nd & 3rd Floor",
-      "addressLocality": "Thimphu",
-      "addressCountry": "BT"
-    },
-    "openingHoursSpecification": [
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "17:00"
+        "@type": "WebSite",
+        "@id": "https://yuevaanconsultancy.bt/#website",
+        "url": "https://yuevaanconsultancy.bt/",
+        "name": "Yuevaan IT Consultancy",
+        "alternateName": "Yuevaán IT Consultancy",
+        "inLanguage": "en-BT",
+        "publisher": { "@id": "https://yuevaanconsultancy.bt/#organization" }
       },
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "09:00",
-        "closes": "13:00"
+        "@type": ["ProfessionalService", "Organization"],
+        "@id": "https://yuevaanconsultancy.bt/#organization",
+        "name": "Yuevaan IT Consultancy",
+        "alternateName": "Yuevaán IT Consultancy",
+        "url": "https://yuevaanconsultancy.bt/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://yuevaanconsultancy.bt/images/yuevaan-logo-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://yuevaanconsultancy.bt/images/og-default.png",
+        "description": "Bhutan-based software development and IT consultancy building national registries, laboratory systems, mobile apps, ERP and AWS cloud platforms.",
+        "foundingDate": "2017",
+        "telephone": "+975-17585383",
+        "email": "info@yuevaanconsultancy.bt",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+975-17585383",
+            "contactType": "sales",
+            "areaServed": "BT",
+            "availableLanguage": ["en"]
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+975-02-341120",
+            "contactType": "customer service",
+            "areaServed": "BT",
+            "availableLanguage": ["en"]
+          }
+        ],
+        "areaServed": {
+          "@type": "Country",
+          "name": "Bhutan"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "NPPF Building, Rabten Lam, Block A, Site A, 2nd & 3rd Floor",
+          "addressLocality": "Thimphu",
+          "addressCountry": "BT"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 27.45162,
+          "longitude": 89.65814
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "13:00"
+          }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "IT and Software Engineering Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Application Development" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile App Development (iOS and Android)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AWS Cloud and Legacy Migration" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IT Infrastructure and Networking" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ERP Implementation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "System Integration and ePayment" } }
+          ]
+        },
+        "sameAs": [
+          "https://www.facebook.com/yuevaanconsultancy",
+          "https://www.linkedin.com/company/yuevaan-it-consultancy/",
+          "https://www.instagram.com/yuevaanconsultancy"
+        ]
       }
-    ],
-    "sameAs": [
-      "https://www.facebook.com/yuevaanconsultancy",
-      "https://www.instagram.com/yuevaanconsultancy"
     ]
   }
   </script>
@@ -104,31 +158,16 @@
 
 <body>
 
-  <!-- Brand preloader (active only when JS is enabled) -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-ring-wrap">
-        <span class="preloader-ring preloader-ring-outer"></span>
-        <span class="preloader-ring preloader-ring-inner"></span>
-        <img class="preloader-logo" src="images/yuevaanlogo-removebg-preview.png" alt="" width="84" height="84">
-      </div>
-      <div class="preloader-brand">Yuevaan<span>IT Consultancy</span></div>
-      <div class="preloader-diamonds">
-        <span class="p-dia p-dia-blue"></span>
-        <span class="p-dia p-dia-green"></span>
-        <span class="p-dia p-dia-red"></span>
-        <span class="p-dia p-dia-white"></span>
-      </div>
-    </div>
-  </div>
-
   <!-- First tab stop on the page. Hidden until it receives keyboard focus. -->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a class="brand" href="index.html" aria-label="Yuevaan IT Consultancy — home">
-        <img src="images/yuevaanlogo-removebg-preview.png" alt="" width="38" height="38" data-hide-on-error>
+      <a class="brand" href="./" aria-label="Yuevaan IT Consultancy — home">
+        <picture>
+          <source srcset="images/yuevaanlogo-removebg-preview.webp" type="image/webp">
+          <img src="images/yuevaanlogo-removebg-preview.png" alt="" width="38" height="38" decoding="async" data-hide-on-error>
+        </picture>
         <span class="brand-txt">Yuevaan<span>IT Consultancy</span></span>
       </a>
       <nav class="nav" id="nav" aria-label="Main">
@@ -156,9 +195,9 @@
     <section class="hero" id="top">
       <canvas class="hero-particles" aria-hidden="true"></canvas>
       <div class="shell hero-center">
-        <h1 class="reveal" data-delay="40">We build the systems<br><em>Bhutan runs on.</em></h1>
-        <p class="hero-lede reveal" data-delay="120">Registries, laboratory systems, insurance apps and cloud platforms for government<br>agencies, UN partners and enterprises — designed, delivered and supported in-country.</p>
-        <div class="hero-cta reveal" data-delay="230">
+        <h1>We build the systems <br><em>Bhutan runs on.</em></h1>
+        <p class="hero-lede">Registries, laboratory systems, insurance apps and cloud platforms for government <br>agencies, UN partners and enterprises — designed, delivered and supported in-country.</p>
+        <div class="hero-cta">
           <a class="btn btn-ghost" href="#portfolio">See what we've delivered <span class="btn-arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="hero-foot">
@@ -191,18 +230,18 @@
       <div class="marquee reveal">
         <div class="marq-track">
           <div class="marq-group">
-            <span class="marq-item" data-org="UNICEF Bhutan"><img src="images/clients/unicef.png" alt="UNICEF Bhutan" data-fallback="UNICEF Bhutan"></span>
-            <span class="marq-item" data-org="United Nations Development Programme (UNDP)"><img src="images/clients/undp.jpg" alt="United Nations Development Programme (UNDP)" data-fallback="UNDP"></span>
-            <span class="marq-item" data-org="Asian Development Bank (ADB)"><img src="images/clients/adb.png" alt="Asian Development Bank (ADB)" data-fallback="ADB"></span>
-            <span class="marq-item" data-org="Druk Holding &amp; Investments (DHI)"><img src="images/clients/dhi.png" alt="Druk Holding and Investments (DHI)" data-fallback="DHI"></span>
-            <span class="marq-item" data-org="Royal Insurance Corporation of Bhutan (RICBL)"><img src="images/clients/ricbl.jpg" alt="Royal Insurance Corporation of Bhutan (RICBL)" data-fallback="RICBL"></span>
-            <span class="marq-item" data-org="Bank of Bhutan (BoB)"><img src="images/clients/bob.png" alt="Bank of Bhutan (BoB)" data-fallback="Bank of Bhutan"></span>
-            <span class="marq-item" data-org="National Environment Commission (NEC)"><img src="images/clients/nec.png" alt="National Environment Commission (NEC)" data-fallback="NEC"></span>
-            <span class="marq-item" data-org="Corporate Regulatory Authority of Bhutan (CRA)"><img src="images/clients/cra-logo.png" alt="Corporate Regulatory Authority of Bhutan (CRA)" data-fallback="CRA"></span>
-            <span class="marq-item" data-org="Ministry of Industry, Commerce &amp; Employment (MoICE)"><img src="images/clients/moice.jpg" alt="Ministry of Industry, Commerce and Employment (MoICE)" data-fallback="MoICE"></span>
-            <span class="marq-item" data-org="Office of the Attorney General (OAG)"><img src="images/clients/aog.png" alt="Office of the Attorney General (OAG)" data-fallback="OAG"></span>
-            <span class="marq-item" data-org="Royal Society for the Protection of Nature (RSPN)"><img src="images/clients/rspn.png" alt="Royal Society for the Protection of Nature (RSPN)" data-fallback="RSPN"></span>
-            <span class="marq-item" data-org="Royal Institute of Management (RIM)"><img src="images/clients/rim.png" alt="Royal Institute of Management (RIM)" data-fallback="RIM"></span>
+            <span class="marq-item" data-org="UNICEF Bhutan"><picture><source srcset="images/clients/unicef.webp" type="image/webp"><img src="images/clients/unicef.png" alt="UNICEF Bhutan" width="138" height="120" loading="lazy" decoding="async" data-fallback="UNICEF Bhutan"></picture></span>
+            <span class="marq-item" data-org="United Nations Development Programme (UNDP)"><picture><source srcset="images/clients/undp.webp" type="image/webp"><img src="images/clients/undp.jpg" alt="United Nations Development Programme (UNDP)" width="120" height="120" loading="lazy" decoding="async" data-fallback="UNDP"></picture></span>
+            <span class="marq-item" data-org="Asian Development Bank (ADB)"><picture><source srcset="images/clients/adb.webp" type="image/webp"><img src="images/clients/adb.png" alt="Asian Development Bank (ADB)" width="318" height="120" loading="lazy" decoding="async" data-fallback="ADB"></picture></span>
+            <span class="marq-item" data-org="Druk Holding &amp; Investments (DHI)"><picture><source srcset="images/clients/dhi.webp" type="image/webp"><img src="images/clients/dhi.png" alt="Druk Holding and Investments (DHI)" width="211" height="120" loading="lazy" decoding="async" data-fallback="DHI"></picture></span>
+            <span class="marq-item" data-org="Royal Insurance Corporation of Bhutan (RICBL)"><picture><source srcset="images/clients/ricbl.webp" type="image/webp"><img src="images/clients/ricbl.jpg" alt="Royal Insurance Corporation of Bhutan (RICBL)" width="97" height="120" loading="lazy" decoding="async" data-fallback="RICBL"></picture></span>
+            <span class="marq-item" data-org="Bank of Bhutan (BoB)"><picture><source srcset="images/clients/bob.webp" type="image/webp"><img src="images/clients/bob.png" alt="Bank of Bhutan (BoB)" width="320" height="104" loading="lazy" decoding="async" data-fallback="Bank of Bhutan"></picture></span>
+            <span class="marq-item" data-org="National Environment Commission (NEC)"><picture><source srcset="images/clients/nec.webp" type="image/webp"><img src="images/clients/nec.png" alt="National Environment Commission (NEC)" width="100" height="100" loading="lazy" decoding="async" data-fallback="NEC"></picture></span>
+            <span class="marq-item" data-org="Corporate Regulatory Authority of Bhutan (CRA)"><picture><source srcset="images/clients/cra-logo.webp" type="image/webp"><img src="images/clients/cra-logo.png" alt="Corporate Regulatory Authority of Bhutan (CRA)" width="132" height="120" loading="lazy" decoding="async" data-fallback="CRA"></picture></span>
+            <span class="marq-item" data-org="Ministry of Industry, Commerce &amp; Employment (MoICE)"><picture><source srcset="images/clients/moice.webp" type="image/webp"><img src="images/clients/moice.jpg" alt="Ministry of Industry, Commerce and Employment (MoICE)" width="125" height="120" loading="lazy" decoding="async" data-fallback="MoICE"></picture></span>
+            <span class="marq-item" data-org="Office of the Attorney General (OAG)"><picture><source srcset="images/clients/aog.webp" type="image/webp"><img src="images/clients/aog.png" alt="Office of the Attorney General (OAG)" width="103" height="120" loading="lazy" decoding="async" data-fallback="OAG"></picture></span>
+            <span class="marq-item" data-org="Royal Society for the Protection of Nature (RSPN)"><picture><source srcset="images/clients/rspn.webp" type="image/webp"><img src="images/clients/rspn.png" alt="Royal Society for the Protection of Nature (RSPN)" width="123" height="120" loading="lazy" decoding="async" data-fallback="RSPN"></picture></span>
+            <span class="marq-item" data-org="Royal Institute of Management (RIM)"><picture><source srcset="images/clients/rim.webp" type="image/webp"><img src="images/clients/rim.png" alt="Royal Institute of Management (RIM)" width="120" height="120" loading="lazy" decoding="async" data-fallback="RIM"></picture></span>
           </div>
         </div>
       </div>
@@ -211,18 +250,18 @@
       <div class="marquee reveal">
         <div class="marq-track reverse">
           <div class="marq-group">
-            <span class="marq-item" data-org="Bhutan National Digital Identity (NDI)"><img src="images/clients/ndi.jpg" alt="Bhutan National Digital Identity (NDI)" data-fallback="NDI"></span>
-            <span class="marq-item" data-org="Office of Consumer Protection (OCP)"><img src="images/clients/ocp.png" alt="Office of Consumer Protection (OCP)" data-fallback="OCP"></span>
-            <span class="marq-item" data-org="Bhutan Chamber of Commerce &amp; Industry (BCCI)"><img src="images/clients/bcci.jpg" alt="Bhutan Chamber of Commerce and Industry (BCCI)" data-fallback="BCCI"></span>
-            <span class="marq-item" data-org="Bhutan Media Foundation (BMF)"><img src="images/clients/bmf.jpeg" alt="Bhutan Media Foundation (BMF)" data-fallback="BMF"></span>
-            <span class="marq-item" data-org="Zero Waste Bhutan"><img src="images/clients/zerowaste.png" alt="Zero Waste Bhutan" data-fallback="Zero Waste Bhutan"></span>
-            <span class="marq-item" data-org="National Centre for Animal Health (LIMS)"><img src="images/clients/lims.png" alt="National Centre for Animal Health (LIMS)" data-fallback="LIMS"></span>
-            <span class="marq-item" data-org="Zimdra Food Pvt. Ltd."><img src="images/clients/zimdra.png" alt="Zimdra Food Pvt. Ltd." data-fallback="Zimdra"></span>
-            <span class="marq-item" data-org="Gongphel Early Learning Centre (ECPF)"><img src="images/clients/gongphel.png" alt="Gongphel Early Learning Centre (ECPF)" data-fallback="Gongphel ECPF"></span>
-            <span class="marq-item" data-org="Bhutan Green Business Standards (GBS)"><img src="images/clients/bhutangbs.jpg" alt="Bhutan Green Business Standards (GBS)" data-fallback="Bhutan GBS"></span>
-            <span class="marq-item" data-org="Invest Bhutan Portal (MoICE)"><img src="images/clients/investbhutan.png" alt="Invest Bhutan Portal (MoICE)" data-fallback="Invest Bhutan"></span>
-            <span class="marq-item" data-org="National Biodiversity Centre (NBC)"><img src="images/clients/nbc.jpg" alt="National Biodiversity Centre (NBC)" data-fallback="NBC"></span>
-            <span class="marq-item" data-org="Innovate Bhutan"><img src="images/clients/innovativebhutan.png" alt="Innovate Bhutan" data-fallback="Innovate Bhutan"></span>
+            <span class="marq-item" data-org="Bhutan National Digital Identity (NDI)"><picture><source srcset="images/clients/ndi.webp" type="image/webp"><img src="images/clients/ndi.jpg" alt="Bhutan National Digital Identity (NDI)" width="120" height="120" loading="lazy" decoding="async" data-fallback="NDI"></picture></span>
+            <span class="marq-item" data-org="Office of Consumer Protection (OCP)"><picture><source srcset="images/clients/ocp.webp" type="image/webp"><img src="images/clients/ocp.png" alt="Office of Consumer Protection (OCP)" width="115" height="120" loading="lazy" decoding="async" data-fallback="OCP"></picture></span>
+            <span class="marq-item" data-org="Bhutan Chamber of Commerce &amp; Industry (BCCI)"><picture><source srcset="images/clients/bcci.webp" type="image/webp"><img src="images/clients/bcci.jpg" alt="Bhutan Chamber of Commerce and Industry (BCCI)" width="120" height="120" loading="lazy" decoding="async" data-fallback="BCCI"></picture></span>
+            <span class="marq-item" data-org="Bhutan Media Foundation (BMF)"><picture><source srcset="images/clients/bmf.webp" type="image/webp"><img src="images/clients/bmf.jpeg" alt="Bhutan Media Foundation (BMF)" width="170" height="120" loading="lazy" decoding="async" data-fallback="BMF"></picture></span>
+            <span class="marq-item" data-org="Zero Waste Bhutan"><picture><source srcset="images/clients/zerowaste.webp" type="image/webp"><img src="images/clients/zerowaste.png" alt="Zero Waste Bhutan" width="320" height="111" loading="lazy" decoding="async" data-fallback="Zero Waste Bhutan"></picture></span>
+            <span class="marq-item" data-org="National Centre for Animal Health (LIMS)"><picture><source srcset="images/clients/lims.webp" type="image/webp"><img src="images/clients/lims.png" alt="National Centre for Animal Health (LIMS)" width="296" height="120" loading="lazy" decoding="async" data-fallback="LIMS"></picture></span>
+            <span class="marq-item" data-org="Zimdra Food Pvt. Ltd."><picture><source srcset="images/clients/zimdra.webp" type="image/webp"><img src="images/clients/zimdra.png" alt="Zimdra Food Pvt. Ltd." width="132" height="120" loading="lazy" decoding="async" data-fallback="Zimdra"></picture></span>
+            <span class="marq-item" data-org="Gongphel Early Learning Centre (ECPF)"><picture><source srcset="images/clients/gongphel.webp" type="image/webp"><img src="images/clients/gongphel.png" alt="Gongphel Early Learning Centre (ECPF)" width="221" height="120" loading="lazy" decoding="async" data-fallback="Gongphel ECPF"></picture></span>
+            <span class="marq-item" data-org="Bhutan Green Business Standards (GBS)"><picture><source srcset="images/clients/bhutangbs.webp" type="image/webp"><img src="images/clients/bhutangbs.jpg" alt="Bhutan Green Business Standards (GBS)" width="122" height="120" loading="lazy" decoding="async" data-fallback="Bhutan GBS"></picture></span>
+            <span class="marq-item" data-org="Invest Bhutan Portal (MoICE)"><picture><source srcset="images/clients/investbhutan.webp" type="image/webp"><img src="images/clients/investbhutan.png" alt="Invest Bhutan Portal (MoICE)" width="320" height="116" loading="lazy" decoding="async" data-fallback="Invest Bhutan"></picture></span>
+            <span class="marq-item" data-org="National Biodiversity Centre (NBC)"><picture><source srcset="images/clients/nbc.webp" type="image/webp"><img src="images/clients/nbc.jpg" alt="National Biodiversity Centre (NBC)" width="120" height="120" loading="lazy" decoding="async" data-fallback="NBC"></picture></span>
+            <span class="marq-item" data-org="Innovate Bhutan"><picture><source srcset="images/clients/innovativebhutan.webp" type="image/webp"><img src="images/clients/innovativebhutan.png" alt="Innovate Bhutan" width="128" height="115" loading="lazy" decoding="async" data-fallback="Innovate Bhutan"></picture></span>
           </div>
         </div>
       </div>
@@ -249,8 +288,8 @@
           <div class="services-stage" id="servicesStage">
             <img id="servicesAnim" src="motion/yuevaan-team-animation.svg"
               data-src="motion/yuevaan-team-animation.svg"
-              alt="Six practices, one delivery team: 01 Web applications, 02 Mobile applications, 03 Cloud &amp; migration, 04 Infrastructure &amp; networking, 05 ERP implementation, 06 System integration"
-              width="1600" height="900" decoding="async">
+              alt="Isometric diagram of Yuevaan's six IT practices — web, mobile, cloud, infra, ERP and integration"
+              width="1600" height="900" loading="lazy" decoding="async">
           </div>
           <figcaption class="visually-hidden">
             Animated isometric floor of the Yuevaan delivery team across six practices connected to a central hub:
@@ -274,7 +313,10 @@
           <!-- 01 (2024–25): AWS Migration for Automobile Industries, Corporates, Government & Private -->
           <article class="proj-card reveal" data-accent="blue">
             <div class="proj-media">
-              <img src="images/clients/cloud.png" alt="AWS Migration for Zimdra, Druk School and Zero Waste Bhutan" loading="lazy">
+              <picture>
+                <source srcset="images/clients/cloud.webp" type="image/webp">
+                <img src="images/clients/cloud.png" alt="AWS Migration for Zimdra, Druk School and Zero Waste Bhutan" width="960" height="640" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2024–25</span>
             </div>
             <div class="proj-body">
@@ -286,14 +328,17 @@
                 <span class="proj-tag">Legacy Migration</span>
                 <span class="proj-tag">Enterprise Infrastructure</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Enquire about AWS migration <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 02 (2024): School Management System - Drukschool -->
           <article class="proj-card reveal" data-accent="blue">
             <div class="proj-media">
-              <img src="images/system/drukschool.png" alt="School Management System for Druk School" loading="lazy">
+              <picture>
+                <source srcset="images/system/drukschool.webp" type="image/webp">
+                <img src="images/system/drukschool.png" alt="School Management System for Druk School" width="960" height="545" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2024</span>
             </div>
             <div class="proj-body">
@@ -305,14 +350,17 @@
                 <span class="proj-tag">School ERP</span>
                 <span class="proj-tag">Financial Operations</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Discuss school ERP <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 03 (2024): Bhutan Zerowaste App -->
           <article class="proj-card reveal" data-accent="green">
             <div class="proj-media">
-              <img src="images/system/zwbhu.jpg" alt="Bhutan Zerowaste App" loading="lazy">
+              <picture>
+                <source srcset="images/system/zwbhu.webp" type="image/webp">
+                <img src="images/system/zwbhu.jpg" alt="Bhutan Zerowaste App" width="900" height="500" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2024</span>
             </div>
             <div class="proj-body">
@@ -324,14 +372,17 @@
                 <span class="proj-tag">Waste Management</span>
                 <span class="proj-tag">Conservation</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Discuss civic mobile apps <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 04 (2024): Invest Bhutan -->
           <article class="proj-card reveal" data-accent="red">
             <div class="proj-media">
-              <img src="images/investbhutan.jpg" alt="Invest Bhutan Platform for MoICE" loading="lazy">
+              <picture>
+                <source srcset="images/investbhutan.webp" type="image/webp">
+                <img src="images/investbhutan.jpg" alt="Invest Bhutan Platform for MoICE" width="400" height="400" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2024</span>
             </div>
             <div class="proj-body">
@@ -343,14 +394,17 @@
                 <span class="proj-tag">MoICE</span>
                 <span class="proj-tag">ADB Funded</span>
               </div>
-              <a class="proj-more" href="https://investbhutan.gov.bt" target="_blank" rel="noopener noreferrer">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="https://investbhutan.gov.bt" target="_blank" rel="noopener noreferrer">Visit Invest Bhutan portal <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 05 (2024): Innovate Bhutan Mentor & Mentee Online Platform -->
           <article class="proj-card reveal" data-accent="red">
             <div class="proj-media">
-              <img src="images/system/innovate.png" alt="Innovate Bhutan Mentor and Mentee Online Platform" loading="lazy">
+              <picture>
+                <source srcset="images/system/innovate.webp" type="image/webp">
+                <img src="images/system/innovate.png" alt="Innovate Bhutan Mentor and Mentee Online Platform" width="960" height="539" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2024</span>
             </div>
             <div class="proj-body">
@@ -362,14 +416,17 @@
                 <span class="proj-tag">Startup Ecosystem</span>
                 <span class="proj-tag">Knowledge Sharing</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Discuss community platforms <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 06 (2024): ePayment and Project Management System (KGUMSB) -->
           <article class="proj-card reveal" data-accent="blue">
             <div class="proj-media">
-              <img src="images/system/eppms.png" alt="ePayment and Project Management System" loading="lazy">
+              <picture>
+                <source srcset="images/system/eppms.webp" type="image/webp">
+                <img src="images/system/eppms.png" alt="ePayment and Project Management System" width="960" height="629" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2024</span>
             </div>
             <div class="proj-body">
@@ -381,14 +438,17 @@
                 <span class="proj-tag">Research Grants</span>
                 <span class="proj-tag">Project Management</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Enquire about ePayment systems <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 07 (2024): Bhutan Product List - DCSI -->
           <article class="proj-card reveal" data-accent="green">
             <div class="proj-media">
-              <img src="images/system/product-directory.png" alt="Bhutan Product List — DCSI" loading="lazy">
+              <picture>
+                <source srcset="images/system/product-directory.webp" type="image/webp">
+                <img src="images/system/product-directory.png" alt="Bhutan Product List — DCSI" width="960" height="653" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2024</span>
             </div>
             <div class="proj-body">
@@ -400,14 +460,17 @@
                 <span class="proj-tag">Product Directory</span>
                 <span class="proj-tag">Government Portal</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Discuss directory portals <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 08 (2024): Hotel POS System -->
           <article class="proj-card reveal" data-accent="red">
             <div class="proj-media">
-              <img src="images/system/pos.png" alt="Hotel POS System" loading="lazy">
+              <picture>
+                <source srcset="images/system/pos.webp" type="image/webp">
+                <img src="images/system/pos.png" alt="Hotel POS System" width="960" height="520" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2024</span>
             </div>
             <div class="proj-body">
@@ -419,14 +482,17 @@
                 <span class="proj-tag">Hospitality ERP</span>
                 <span class="proj-tag">Billing &amp; Inventory</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Enquire about Hotel POS <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 09 (2023): Child Mandala App -->
           <article class="proj-card reveal" data-accent="blue">
             <div class="proj-media">
-              <img src="images/system/mandalaapp.jpg" alt="Child Mandala App developed with UNICEF Bhutan" loading="lazy">
+              <picture>
+                <source srcset="images/system/mandalaapp.webp" type="image/webp">
+                <img src="images/system/mandalaapp.jpg" alt="Child Mandala App developed with UNICEF Bhutan" width="960" height="720" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2023</span>
             </div>
             <div class="proj-body">
@@ -438,14 +504,17 @@
                 <span class="proj-tag">Early Learning</span>
                 <span class="proj-tag">UNICEF Bhutan</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Discuss EdTech mobile apps <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 10 (2023): RICBL Mobile App -->
           <article class="proj-card reveal" data-accent="blue">
             <div class="proj-media">
-              <img src="images/system/ricb.jpeg" alt="Royal Insurance Corporation of Bhutan Mobile App" loading="lazy">
+              <picture>
+                <source srcset="images/system/ricb.webp" type="image/webp">
+                <img src="images/system/ricb.jpeg" alt="Royal Insurance Corporation of Bhutan Mobile App" width="419" height="477" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2023</span>
             </div>
             <div class="proj-body">
@@ -457,14 +526,17 @@
                 <span class="proj-tag">Digital Claims</span>
                 <span class="proj-tag">iOS &amp; Android</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Enquire about fintech apps <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 11 (2023): NBSAP Platform -->
           <article class="proj-card reveal" data-accent="green">
             <div class="proj-media">
-              <img src="images/system/nbsap.png" alt="NBSAP Platform developed for UNDP Bhutan" loading="lazy">
+              <picture>
+                <source srcset="images/system/nbsap.webp" type="image/webp">
+                <img src="images/system/nbsap.png" alt="NBSAP Platform developed for UNDP Bhutan" width="960" height="653" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2023</span>
             </div>
             <div class="proj-body">
@@ -476,14 +548,17 @@
                 <span class="proj-tag">Conservation Tracking</span>
                 <span class="proj-tag">UNDP Bhutan</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Discuss UN &amp; donor platforms <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 12 (2023): Clearing-House Mechanism (CHM) & Biodiversity User List -->
           <article class="proj-card reveal" data-accent="green">
             <div class="proj-media">
-              <img src="images/system/bio.png" alt="Biodiversity User List — Clearing-House Mechanism" loading="lazy">
+              <picture>
+                <source srcset="images/system/bio.webp" type="image/webp">
+                <img src="images/system/bio.png" alt="Biodiversity User List — Clearing-House Mechanism" width="960" height="653" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2023</span>
             </div>
             <div class="proj-body">
@@ -495,14 +570,17 @@
                 <span class="proj-tag">Biodiversity User List</span>
                 <span class="proj-tag">CBD Reporting</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Enquire about data portals <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 13 (2023): BCCI Membership Database System -->
           <article class="proj-card reveal" data-accent="red">
             <div class="proj-media">
-              <img src="images/system/bcci.png" alt="BCCI Membership Database System" loading="lazy">
+              <picture>
+                <source srcset="images/system/bcci.webp" type="image/webp">
+                <img src="images/system/bcci.png" alt="BCCI Membership Database System" width="960" height="353" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2023</span>
             </div>
             <div class="proj-body">
@@ -514,14 +592,17 @@
                 <span class="proj-tag">Membership Certificates</span>
                 <span class="proj-tag">Enterprise Database</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Discuss membership systems <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 14 (2023): Result Management System (RMS) — RIM -->
           <article class="proj-card reveal" data-accent="blue">
             <div class="proj-media">
-              <img src="images/system/rim.JPG" alt="Result Management System for Royal Institute of Management" loading="lazy">
+              <picture>
+                <source srcset="images/system/rim.webp" type="image/webp">
+                <img src="images/system/rim.jpg" alt="Result Management System for Royal Institute of Management" width="896" height="664" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2023</span>
             </div>
             <div class="proj-body">
@@ -533,14 +614,17 @@
                 <span class="proj-tag">Automated Grading</span>
                 <span class="proj-tag">Result Portal</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Enquire about exam systems <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 15 (2023): Barcode Scanning Mobile App — Bank of Bhutan -->
           <article class="proj-card reveal" data-accent="blue">
             <div class="proj-media">
-              <img src="images/system/barcodebob.jpg" alt="Barcode Scanning Mobile App for Bank of Bhutan" loading="lazy">
+              <picture>
+                <source srcset="images/system/barcodebob.webp" type="image/webp">
+                <img src="images/system/barcodebob.jpg" alt="Barcode Scanning Mobile App for Bank of Bhutan" width="336" height="327" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2023</span>
             </div>
             <div class="proj-body">
@@ -552,14 +636,17 @@
                 <span class="proj-tag">Asset Management</span>
                 <span class="proj-tag">Bank of Bhutan</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Discuss asset mobile apps <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 16 (2023): Office of Consumer Protection (OCP) Platform -->
           <article class="proj-card reveal" data-accent="green">
             <div class="proj-media">
-              <img src="images/system/ccms.png" alt="Office of Consumer Protection Digital Platform" loading="lazy">
+              <picture>
+                <source srcset="images/system/ccms.webp" type="image/webp">
+                <img src="images/system/ccms.png" alt="Office of Consumer Protection Digital Platform" width="960" height="504" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2023</span>
             </div>
             <div class="proj-body">
@@ -571,14 +658,17 @@
                 <span class="proj-tag">Complaint Management</span>
                 <span class="proj-tag">Government Portal</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Enquire about grievance portals <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 17 (2023): BMF Mobile Application -->
           <article class="proj-card reveal" data-accent="blue">
             <div class="proj-media">
-              <img src="images/system/bmf-radiola.jpeg" alt="Bhutan Media Foundation Mobile Application" loading="lazy">
+              <picture>
+                <source srcset="images/system/bmf-radiola.webp" type="image/webp">
+                <img src="images/system/bmf-radiola.jpeg" alt="Bhutan Media Foundation Mobile Application" width="591" height="402" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2023</span>
             </div>
             <div class="proj-body">
@@ -590,14 +680,17 @@
                 <span class="proj-tag">iOS &amp; Android</span>
                 <span class="proj-tag">Bhutan Media Foundation</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Discuss media mobile apps <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 18 (2022): LIMS -->
           <article class="proj-card reveal" data-accent="green">
             <div class="proj-media">
-              <img src="images/system/lims.png" alt="Laboratory Information Management System (LIMS)" loading="lazy">
+              <picture>
+                <source srcset="images/system/lims.webp" type="image/webp">
+                <img src="images/system/lims.png" alt="Laboratory Information Management System (LIMS)" width="960" height="561" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2022</span>
             </div>
             <div class="proj-body">
@@ -609,14 +702,17 @@
                 <span class="proj-tag">Lab Workflows</span>
                 <span class="proj-tag">Enterprise System</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Enquire about LIMS <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 19 (2021): Company Registry Authority (CRA) -->
           <article class="proj-card reveal" data-accent="blue">
             <div class="proj-media">
-              <img src="images/system/cra.png" alt="Corporate Regulatory Authority of Bhutan — Company Registry System" loading="lazy">
+              <picture>
+                <source srcset="images/system/cra.webp" type="image/webp">
+                <img src="images/system/cra.png" alt="Corporate Regulatory Authority of Bhutan — Company Registry System" width="960" height="497" loading="lazy" decoding="async">
+              </picture>
               <span class="proj-year">2021</span>
             </div>
             <div class="proj-body">
@@ -628,7 +724,7 @@
                 <span class="proj-tag">Compliance Management</span>
                 <span class="proj-tag">e-Governance</span>
               </div>
-              <a class="proj-more" href="#contact">Learn more <span aria-hidden="true">→</span></a>
+              <a class="proj-more" href="#contact">Discuss national registries <span aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>
@@ -645,7 +741,10 @@
         <div class="phases">
           <article class="phase reveal" data-accent="blue">
             <figure class="phase-media">
-              <img src="images/approach/phase-discover.jpg" alt="Team mapping workflows with sticky notes during a discovery workshop" width="1200" height="720" loading="lazy">
+              <picture>
+                <source srcset="images/approach/phase-discover.webp" type="image/webp">
+                <img src="images/approach/phase-discover.jpg" alt="Team mapping workflows with sticky notes during a discovery workshop" width="960" height="576" loading="lazy" decoding="async">
+              </picture>
             </figure>
             <div class="phase-top">
               <div class="phase-icon" aria-hidden="true">
@@ -669,7 +768,10 @@
 
           <article class="phase reveal" data-accent="green">
             <figure class="phase-media">
-              <img src="images/approach/phase-build.jpg" alt="Source code on a developer's screen during a build sprint" width="1200" height="720" loading="lazy">
+              <picture>
+                <source srcset="images/approach/phase-build.webp" type="image/webp">
+                <img src="images/approach/phase-build.jpg" alt="Source code on a developer's screen during a build sprint" width="960" height="576" loading="lazy" decoding="async">
+              </picture>
             </figure>
             <div class="phase-top">
               <div class="phase-icon" aria-hidden="true">
@@ -694,7 +796,10 @@
 
           <article class="phase reveal" data-accent="red">
             <figure class="phase-media">
-              <img src="images/approach/phase-support.jpg" alt="Support team working together around a laptop during handover and training" width="1200" height="720" loading="lazy">
+              <picture>
+                <source srcset="images/approach/phase-support.webp" type="image/webp">
+                <img src="images/approach/phase-support.jpg" alt="Support team working together around a laptop during handover and training" width="960" height="576" loading="lazy" decoding="async">
+              </picture>
             </figure>
             <div class="phase-top">
               <div class="phase-icon" aria-hidden="true">
@@ -877,8 +982,11 @@
     <div class="shell">
       <div class="foot-grid">
         <div class="reveal">
-          <a class="foot-brand" href="index.html" aria-label="Yuevaan IT Consultancy — home">
-            <img src="images/yuevaanlogo-removebg-preview.png" alt="" width="38" height="38" data-hide-on-error>
+          <a class="foot-brand" href="./" aria-label="Yuevaan IT Consultancy — home">
+            <picture>
+              <source srcset="images/yuevaanlogo-removebg-preview.webp" type="image/webp">
+              <img src="images/yuevaanlogo-removebg-preview.png" alt="" width="38" height="38" loading="lazy" decoding="async" data-hide-on-error>
+            </picture>
             <span class="brand-txt">Yuevaan<span>IT Consultancy</span></span>
           </a>
           <p class="foot-about">Bhutan's leading software development company delivering innovative web, mobile, ERP and cloud infrastructure solutions since 2017.</p>
@@ -898,7 +1006,7 @@
               </a>
             </li>
             <li>
-              <a class="social-link" href="https://www.linkedin.com/yuevaan-it-consultancy" target="_blank"
+              <a class="social-link" href="https://www.linkedin.com/company/yuevaan-it-consultancy/" target="_blank"
                 rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"
                   focusable="false">
@@ -939,7 +1047,7 @@
           </ul>
         </div>
         <div class="reveal">
-          <h4>Services</h4>
+          <p class="foot-heading">Services</p>
           <ul>
             <li><a href="#services">Web Application Development</a></li>
             <li><a href="#services">Mobile App Development</a></li>
@@ -950,7 +1058,7 @@
           </ul>
         </div>
         <div class="reveal">
-          <h4>Company</h4>
+          <p class="foot-heading">Company</p>
           <ul>
             <li><a href="#approach">About Us</a></li>
             <li><a href="#portfolio">Featured Projects</a></li>
@@ -960,7 +1068,7 @@
           </ul>
         </div>
         <div class="reveal">
-          <h4>Contact</h4>
+          <p class="foot-heading">Contact</p>
           <ul class="foot-contact">
             <li><a href="tel:+97517585383">+975-17585383</a></li>
             <li><a href="tel:+97502341120">+975-02-341120</a></li>
