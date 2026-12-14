@@ -29,7 +29,7 @@ window.addEventListener(
     }
 
     if (img.hasAttribute('data-hide-on-error')) {
-      (img.closest('picture') || img).style.display = 'none';
+      (img.closest('picture') || img).classList.add('is-hidden');
     }
   },
   true

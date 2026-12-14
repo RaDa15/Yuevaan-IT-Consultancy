@@ -2,6 +2,7 @@
 Thumbs.db
 *.log
 .vscode/
+.idea/
 
 # Secrets, environment configs & private keys
 .env
@@ -9,8 +10,12 @@ Thumbs.db
 !.env.example
 *.pem
 *.key
+*.p8
 *.p12
 *.pfx
+*.jks
+*.keystore
+credentials.json
 
 # Dependencies & local build artifacts
 node_modules/
