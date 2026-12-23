@@ -222,10 +222,10 @@ const scriptSrc = read('script.js');
 
   // 404.html must use root-relative paths so nested missing URLs render properly
   const notFound = contents['404.html'];
-  assert.ok(notFound.includes('href="/style.css"'), '404.html must use root-relative /style.css');
-  assert.ok(notFound.includes('src="/script.js"'), '404.html must use root-relative /script.js');
+  assert.ok(notFound.includes('href="/style.css'), '404.html must use root-relative /style.css');
+  assert.ok(notFound.includes('src="/script.js'), '404.html must use root-relative /script.js');
   assert.ok(notFound.includes('href="/"'), '404.html must link home to /');
-  assert.ok(!/href="\.\/|src="images\/|href="images\/|href="style\.css"|src="script\.js"/.test(notFound),
+  assert.ok(!/href="\.\/|src="images\/|href="images\/|href="style\.css|src="script\.js/.test(notFound),
     '404.html must not contain relative asset or home paths');
 }
 
