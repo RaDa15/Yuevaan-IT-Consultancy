@@ -10,6 +10,88 @@ document.documentElement.classList.add('js');
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- 0. Yuevaan logo preloader (smooth percentage progress) ---------- */
+(() => {
+  const preloader = document.getElementById('preloader');
+  if (!preloader) return;
+
+  if (reduceMotion) {
+    preloader.remove();
+    return;
+  }
+
+  const progressEl = document.getElementById('preloaderProgress');
+  const fillEl = document.getElementById('preloaderFill');
+  const pctEl = document.getElementById('preloaderPct');
+
+  const startedAt = performance.now();
+  const MIN_DISPLAY_MS = 1250;
+  const MAX_WAIT_MS = 3000;
+
+  let targetPct = 65;
+  let currentPct = 0;
+  let pageLoaded = document.readyState === 'complete';
+  let dismissed = false;
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (targetPct < 88) targetPct = 88;
+    });
+  }
+
+  const markLoaded = () => {
+    pageLoaded = true;
+    targetPct = 100;
+  };
+
+  if (pageLoaded) {
+    targetPct = 100;
+  } else {
+    window.addEventListener('load', markLoaded, { once: true });
+  }
+
+  // Safety cap so a slow third-party iframe (e.g. Google Maps) never stalls page entry
+  setTimeout(markLoaded, MAX_WAIT_MS);
+
+  const dismissPreloader = () => {
+    if (dismissed) return;
+    dismissed = true;
+    preloader.classList.add('is-done');
+    preloader.setAttribute('aria-hidden', 'true');
+    const removeNode = () => {
+      if (preloader.parentNode) preloader.remove();
+    };
+    preloader.addEventListener('transitionend', removeNode, { once: true });
+    setTimeout(removeNode, 1000);
+  };
+
+  let lastFrame = startedAt;
+  const tick = now => {
+    if (dismissed) return;
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+
+    // Always cap progression pace by MIN_DISPLAY_MS and keep progress strictly monotonic
+    const timeCap = Math.min(100, ((now - startedAt) / MIN_DISPLAY_MS) * 100);
+    const goal = Math.max(currentPct, Math.min(targetPct, timeCap));
+    currentPct += (goal - currentPct) * Math.min(1, dt * 7.5);
+    if (goal >= 100 && 100 - currentPct < 0.45) currentPct = 100;
+
+    const shown = Math.min(100, Math.round(currentPct));
+    if (fillEl) fillEl.style.transform = `scaleX(${(currentPct / 100).toFixed(4)})`;
+    if (pctEl) pctEl.textContent = `${shown}%`;
+    if (progressEl) progressEl.setAttribute('aria-valuenow', String(shown));
+
+    if (currentPct >= 100) {
+      setTimeout(dismissPreloader, 220);
+      return;
+    }
+    requestAnimationFrame(tick);
+  };
+
+  requestAnimationFrame(tick);
+})();
+
 /* ---------- 1. mobile nav, sticky header & theme toggle ---------- */
 const btn = document.getElementById('menuBtn');
 const nav = document.getElementById('nav');
@@ -46,17 +128,20 @@ if (themeToggle) {
 }
 
 if (btn && nav) {
+  const setMenuState = open => {
+    nav.classList.toggle('open', open);
+    if (topbar) topbar.classList.toggle('is-menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  };
+
   btn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? 'Close' : 'Menu';
+    setMenuState(!nav.classList.contains('open'));
   });
 
   nav.addEventListener('click', e => {
     if (e.target.tagName === 'A') {
-      nav.classList.remove('open');
-      btn.textContent = 'Menu';
-      btn.setAttribute('aria-expanded', 'false');
+      setMenuState(false);
     }
   });
 }
@@ -69,27 +154,155 @@ if (topbar) {
   window.addEventListener('scroll', syncTopbar, { passive: true });
 }
 
-if (nav && 'IntersectionObserver' in window) {
+document.querySelectorAll('a.brand[href="#top"], a.foot-brand[href="#top"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    if (nav && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      if (topbar) topbar.classList.remove('is-menu-open');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Open navigation menu');
+      }
+    }
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (window.location.hash) {
+      try {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch {}
+    }
+  });
+});
+
+if (nav) {
+  const allNavLinks = Array.from(nav.querySelectorAll('a'));
+  const navIndicator = document.createElement('span');
+  navIndicator.className = 'nav-indicator';
+  navIndicator.setAttribute('aria-hidden', 'true');
+  nav.appendChild(navIndicator);
+  nav.classList.add('has-glider');
+
+  let hoveredNavLink = null;
+  const getActiveNavLink = () => nav.querySelector('a.active');
+
+  const syncNavIndicator = (targetLink, animate = true) => {
+    const isMobileNav = window.innerWidth <= 960;
+    if (!targetLink || isMobileNav) {
+      nav.classList.remove('has-indicator');
+      return;
+    }
+
+    const wasVisible = nav.classList.contains('has-indicator');
+    const shouldSlide = animate && wasVisible && !reduceMotion;
+
+    if (!shouldSlide) {
+      nav.classList.remove('is-animated');
+    } else {
+      nav.classList.add('is-animated');
+    }
+
+    navIndicator.style.setProperty('--nav-x', `${targetLink.offsetLeft}px`);
+    navIndicator.style.setProperty('--nav-w', `${targetLink.offsetWidth}px`);
+
+    if (!shouldSlide) {
+      void navIndicator.offsetWidth;
+      if (!reduceMotion) nav.classList.add('is-animated');
+    }
+
+    nav.classList.add('has-indicator');
+  };
+
+  allNavLinks.forEach(link => {
+    link.addEventListener('mouseenter', () => {
+      hoveredNavLink = link;
+      syncNavIndicator(link, true);
+    });
+    link.addEventListener('focus', () => {
+      hoveredNavLink = link;
+      syncNavIndicator(link, true);
+    });
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href') || '';
+      if (href.startsWith('#')) {
+        allNavLinks.forEach(item => item.classList.toggle('active', item === link));
+        syncNavIndicator(link, true);
+      }
+    });
+  });
+
+  nav.addEventListener('mouseleave', () => {
+    hoveredNavLink = null;
+    syncNavIndicator(getActiveNavLink(), true);
+  });
+
+  nav.addEventListener('focusout', e => {
+    if (!nav.contains(e.relatedTarget)) {
+      hoveredNavLink = null;
+      syncNavIndicator(getActiveNavLink(), true);
+    }
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => syncNavIndicator(hoveredNavLink || getActiveNavLink(), false));
+  }
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => syncNavIndicator(hoveredNavLink || getActiveNavLink(), false)).observe(nav);
+  } else {
+    window.addEventListener('resize', () => syncNavIndicator(hoveredNavLink || getActiveNavLink(), false), { passive: true });
+  }
+
   const navLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
-  const sections = navLinks
+  const sectionPairs = navLinks
     .map(link => {
       const href = link.getAttribute('href');
-      return href && href.length > 1 ? document.getElementById(href.slice(1)) : null;
+      const sec = href && href.length > 1 ? document.getElementById(href.slice(1)) : null;
+      return sec ? { link, sec } : null;
     })
     .filter(Boolean);
 
-  if (sections.length) {
-    const spy = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        const activeId = `#${en.target.id}`;
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === activeId);
-        });
-      });
-    }, { rootMargin: '-35% 0px -55% 0px' });
+  if (sectionPairs.length) {
+    let navSpyRaf = 0;
 
-    sections.forEach(sec => spy.observe(sec));
+    const syncActiveSection = () => {
+      navSpyRaf = 0;
+      const refY = Math.min(window.innerHeight * 0.35, 280);
+      let activeLink = null;
+
+      for (const { link, sec } of sectionPairs) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= refY && rect.bottom > refY) {
+          activeLink = link;
+          break;
+        }
+      }
+
+      // If scrolled to the very bottom of the page, highlight the last section
+      if (!activeLink && window.scrollY > 120) {
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom) {
+          activeLink = sectionPairs[sectionPairs.length - 1].link;
+        }
+      }
+
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link === activeLink);
+      });
+
+      if (!hoveredNavLink) {
+        syncNavIndicator(activeLink, true);
+      }
+    };
+
+    const scheduleSectionSync = () => {
+      if (!navSpyRaf) {
+        navSpyRaf = requestAnimationFrame(syncActiveSection);
+      }
+    };
+
+    window.addEventListener('scroll', scheduleSectionSync, { passive: true });
+    window.addEventListener('resize', scheduleSectionSync, { passive: true });
+    syncActiveSection();
   }
 }
 
@@ -205,132 +418,57 @@ const servicesReplay = document.getElementById('servicesReplay');
 let initServicesMotion = () => {};
 
 if (servicesStage) {
+  const animMedia = document.getElementById('servicesAnim');
+
   if (reduceMotion) {
     if (servicesReplay) servicesReplay.hidden = true;
-  } else {
-    const initialImg = document.getElementById('servicesAnim');
-    const rawAnimSrc = initialImg?.dataset.src || initialImg?.getAttribute('src');
-    let animSrc = null;
-    if (rawAnimSrc) {
-      try {
-        const parsed = new URL(rawAnimSrc, window.location.href);
-        const sameOrigin =
-          window.location.protocol === 'file:'
-            ? parsed.protocol === 'file:'
-            : parsed.origin === window.location.origin;
-        if (sameOrigin && parsed.pathname.toLowerCase().endsWith('.svg')) {
-          animSrc = parsed.href;
-        }
-      } catch {
-        animSrc = null;
-      }
+    if (animMedia && animMedia.tagName === 'VIDEO') {
+      animMedia.pause();
     }
-
-    if (initialImg && animSrc) {
-      let activeBlobUrl = null;
-      let swapping = false;
-      const MAX_SVG_BYTES = 512 * 1024;
-
-      // Cache verified same-origin SVG markup once over HTTP(S) for instant Blob timeline resets;
-      // falls back to query-string cache busting if opened directly via file://.
-      const svgMarkupPromise = fetch(animSrc, {
-        credentials: 'same-origin',
-        redirect: 'error',
-      })
-        .then(res => {
-          if (!res.ok) return null;
-          const ct = (res.headers.get('content-type') || '').toLowerCase();
-          if (ct && !ct.startsWith('image/svg+xml')) return null;
-          return res.text();
-        })
-        .then(txt => {
-          if (!txt || txt.length > MAX_SVG_BYTES) return null;
-          return txt.trimStart().startsWith('<svg') ? txt : null;
-        })
-        .catch(() => null);
-
-      window.addEventListener('pagehide', () => {
-        if (activeBlobUrl) {
-          URL.revokeObjectURL(activeBlobUrl);
-          activeBlobUrl = null;
-        }
-      });
-
-      const restartServicesAnim = async () => {
-        if (swapping) return;
-        swapping = true;
-        let createdBlobUrl = null;
-
-        try {
-          const currentImg = servicesStage.querySelector('img');
-          if (!currentImg) return;
-
-          const markup = await svgMarkupPromise;
-          let nextSrc;
-
-          if (markup) {
-            const blob = new Blob([markup], { type: 'image/svg+xml;charset=utf-8' });
-            createdBlobUrl = URL.createObjectURL(blob);
-            nextSrc = createdBlobUrl;
-          } else {
-            const fallbackUrl = new URL(animSrc, window.location.href);
-            fallbackUrl.searchParams.set('v', String(Date.now()));
-            nextSrc = fallbackUrl.href;
-          }
-
-          const nextImg = currentImg.cloneNode(false);
-          nextImg.classList.add('services-anim-next');
-          nextImg.src = nextSrc;
-          servicesStage.appendChild(nextImg);
-
-          if (typeof nextImg.decode === 'function') {
-            await nextImg.decode().catch(() => {});
-          } else {
-            await new Promise(resolve => {
-              nextImg.onload = resolve;
-              nextImg.onerror = resolve;
-            });
-          }
-
-          currentImg.remove();
-          nextImg.classList.remove('services-anim-next');
-
-          if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
-          activeBlobUrl = createdBlobUrl;
-          createdBlobUrl = null;
-        } finally {
-          if (createdBlobUrl) URL.revokeObjectURL(createdBlobUrl);
-          swapping = false;
-        }
-      };
-
-      let observerStarted = false;
-      initServicesMotion = () => {
-        if (observerStarted) return;
-        observerStarted = true;
-
-        if ('IntersectionObserver' in window) {
-          const stageObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-              if (!entry.isIntersecting) return;
-              restartServicesAnim();
-              stageObserver.unobserve(entry.target);
-            });
-          }, { threshold: 0.22 });
-
-          stageObserver.observe(servicesStage);
-        }
-      };
-
-      if (servicesReplay) {
-        servicesReplay.addEventListener('click', () => {
-          servicesReplay.classList.remove('is-spinning');
-          // Force reflow so rapid clicks re-trigger the icon spin cleanly
-          void servicesReplay.offsetWidth;
-          servicesReplay.classList.add('is-spinning');
-          restartServicesAnim();
-        });
+  } else if (animMedia && animMedia.tagName === 'VIDEO') {
+    const playFromStart = () => {
+      try {
+        animMedia.currentTime = 0;
+      } catch {}
+      const playPromise = animMedia.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
       }
+    };
+
+    let observerStarted = false;
+    initServicesMotion = () => {
+      if (observerStarted) return;
+      observerStarted = true;
+
+      if ('IntersectionObserver' in window) {
+        const stageObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const playPromise = animMedia.play();
+              if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {});
+              }
+            } else {
+              animMedia.pause();
+            }
+          });
+        }, { threshold: 0.22 });
+
+        stageObserver.observe(servicesStage);
+      } else {
+        playFromStart();
+      }
+    };
+
+    if (servicesReplay) {
+      servicesReplay.addEventListener('click', () => {
+        servicesReplay.classList.remove('is-spinning');
+        // Force reflow so rapid clicks re-trigger the icon spin cleanly
+        void servicesReplay.offsetWidth;
+        servicesReplay.classList.add('is-spinning');
+        playFromStart();
+      });
     }
   }
 }
@@ -1198,17 +1336,120 @@ document.querySelectorAll('.marq-track').forEach(track => {
   track.appendChild(clone);
 });
 
-/* ---------- 5. enquiry form ----------
-   Progressive enhancement: without JS the form still posts to /api/enquiry.
-   With JS it validates inputs strictly, enforces same-origin submission with a
-   timeout, and reports status in an accessible live region. */
-const form = document.getElementById('enquiry');
-const status = document.getElementById('formStatus');
+/* ---------- 3b. portfolio category filters ---------- */
+const portfolioFilters = document.getElementById('portfolioFilters');
+const portfolioGrid = document.getElementById('portfolioGrid');
+const portfolioFilterStatus = document.getElementById('portfolioFilterStatus');
 
-if (form && status) {
+if (portfolioFilters && portfolioGrid) {
+  const ALLOWED_FILTERS = new Set(['all', 'web', 'mobile', 'cloud']);
+  const filterPill = portfolioFilters.querySelector('.proj-filter-pill');
+  const filterBtns = Array.from(portfolioFilters.querySelectorAll('.proj-filter[data-filter]'));
+  const cards = Array.from(portfolioGrid.querySelectorAll('.proj-card'));
+
+  const positionPill = (btn, animate = true) => {
+    if (!filterPill || !btn) return;
+    if (!animate) {
+      portfolioFilters.classList.remove('is-animated');
+    } else if (!reduceMotion) {
+      portfolioFilters.classList.add('is-animated');
+    }
+    filterPill.style.setProperty('--pill-x', `${btn.offsetLeft}px`);
+    filterPill.style.setProperty('--pill-y', `${btn.offsetTop}px`);
+    filterPill.style.setProperty('--pill-w', `${btn.offsetWidth}px`);
+    filterPill.style.setProperty('--pill-h', `${btn.offsetHeight}px`);
+    portfolioFilters.classList.add('has-pill');
+    if (!animate && !reduceMotion) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => portfolioFilters.classList.add('is-animated'));
+      });
+    }
+  };
+
+  const getActiveBtn = () =>
+    filterBtns.find(btn => btn.classList.contains('is-active')) || filterBtns[0];
+
+  let currentFilter = 'all';
+
+  const applyFilter = selected => {
+    const filter = ALLOWED_FILTERS.has(selected) ? selected : 'all';
+    if (filter === currentFilter) return;
+    currentFilter = filter;
+
+    let nextActiveBtn = filterBtns[0];
+    filterBtns.forEach(btn => {
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+      if (active) nextActiveBtn = btn;
+    });
+
+    positionPill(nextActiveBtn, true);
+
+    const matchedCards = [];
+    cards.forEach(card => {
+      const cats = (card.dataset.category || '').split(/\s+/).filter(Boolean);
+      const match = filter === 'all' || cats.includes(filter);
+      card.classList.remove('is-filtered-in');
+      card.hidden = !match;
+      if (match) {
+        card.style.setProperty('--reveal-delay', '0ms');
+        card.classList.add('in');
+        matchedCards.push(card);
+      }
+    });
+
+    if (!reduceMotion && matchedCards.length) {
+      // Single reflow resets keyframes across all visible cards cleanly without layout thrashing
+      void portfolioGrid.offsetWidth;
+      matchedCards.forEach((card, idx) => {
+        const delayMs = Math.min(idx * 45, 315);
+        card.style.setProperty('--filter-delay', `${delayMs}ms`);
+        card.classList.add('is-filtered-in');
+      });
+    }
+
+    if (portfolioFilterStatus) {
+      const label = nextActiveBtn ? nextActiveBtn.textContent.trim() : 'All Projects';
+      portfolioFilterStatus.textContent = `Showing ${matchedCards.length} ${matchedCards.length === 1 ? 'project' : 'projects'} in ${label}.`;
+    }
+  };
+
+  portfolioGrid.addEventListener('animationend', e => {
+    if (e.animationName === 'projCardEnter' && e.target.classList.contains('proj-card')) {
+      e.target.classList.remove('is-filtered-in');
+    }
+  });
+
+  positionPill(getActiveBtn(), false);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => positionPill(getActiveBtn(), false));
+  }
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => positionPill(getActiveBtn(), false)).observe(portfolioFilters);
+  } else {
+    window.addEventListener('resize', () => positionPill(getActiveBtn(), false), { passive: true });
+  }
+
+  portfolioFilters.addEventListener('click', e => {
+    const targetBtn = e.target.closest('.proj-filter[data-filter]');
+    if (!targetBtn || !portfolioFilters.contains(targetBtn)) return;
+    applyFilter(targetBtn.dataset.filter);
+  });
+}
+
+/* ---------- 5. enquiry form (direct mailto: + pre-filled WhatsApp fallback) ----------
+   100% static-host friendly (GitHub Pages / local files) with zero third-party relays:
+   validates all inputs strictly, opens the visitor's email app pre-addressed to
+   info@yuevaanconsultancy.bt, and provides a 1-click pre-filled WhatsApp fallback. */
+const form = document.getElementById('enquiry');
+
+if (form) {
   // Enable custom live-region validation only when JS is active; keeps native HTML5
   // constraint validation intact for JS-disabled visitors and sandboxed iframes.
   form.noValidate = true;
+
+  const ENQUIRY_EMAIL = 'info@yuevaanconsultancy.bt';
 
   const ALLOWED_SERVICES = new Set([
     'Web application',
@@ -1226,12 +1467,47 @@ if (form && status) {
     'Exploring',
   ]);
 
-  let isSubmitting = false;
   let lastSubmittedAt = 0;
+  let toastTimer = 0;
 
-  form.addEventListener('submit', async e => {
+  const showFormToast = (text, isError = false) => {
+    let toast = document.getElementById('formToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'formToast';
+      toast.className = 'form-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+
+    toast.textContent = '';
+    toast.classList.toggle('is-error', isError);
+
+    const icon = document.createElement('span');
+    icon.className = 'form-toast-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = isError ? '!' : '✓';
+
+    const msg = document.createElement('span');
+    msg.className = 'form-toast-msg';
+    msg.textContent = text;
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'form-toast-close';
+    close.setAttribute('aria-label', 'Dismiss notification');
+    close.textContent = '×';
+    close.addEventListener('click', () => toast.classList.remove('is-visible'));
+
+    toast.append(icon, msg, close);
+    clearTimeout(toastTimer);
+    requestAnimationFrame(() => toast.classList.add('is-visible'));
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 4000);
+  };
+
+  form.addEventListener('submit', e => {
     e.preventDefault();
-    if (isSubmitting) return;
 
     // Defense-in-depth framing guard (complements server HTTP frame-ancestors / X-Frame-Options)
     let isFramed = false;
@@ -1241,9 +1517,7 @@ if (form && status) {
       isFramed = true;
     }
     if (isFramed) {
-      status.textContent =
-        'For your security, please open yuevaanconsultancy.bt directly to submit an enquiry.';
-      status.classList.add('error');
+      showFormToast('Failed to send enquiry. Please open yuevaanconsultancy.bt directly.', true);
       return;
     }
 
@@ -1252,8 +1526,7 @@ if (form && status) {
     if (honeypot && honeypot.value !== '') return;
 
     if (Date.now() - lastSubmittedAt < 3000) {
-      status.textContent = 'Please wait a moment before sending another enquiry.';
-      status.classList.add('error');
+      showFormToast('Please wait a moment before sending again.', true);
       return;
     }
 
@@ -1272,62 +1545,60 @@ if (form && status) {
       (!whenEl || ALLOWED_TIMELINES.has(whenEl.value));
 
     if (!form.checkValidity() || !allowlistValid) {
-      status.textContent =
-        'Please enter a valid name, email, phone (if provided), and a short description (at least 10 characters).';
-      status.classList.add('error');
+      showFormToast('Failed to send enquiry. Please fill in all required fields properly.', true);
       form.querySelector(':invalid')?.focus();
       return;
     }
 
-    // Read action via getAttribute (immune to DOM clobbering via form.action) and enforce same-origin
-    const rawAction = form.getAttribute('action') || '/api/enquiry';
-    let endpointUrl;
-    try {
-      endpointUrl = new URL(rawAction, window.location.origin);
-    } catch {
-      endpointUrl = null;
+    const getVal = key => (form.elements.namedItem(key)?.value || '').trim();
+    const name = getVal('name');
+    const organisation = getVal('organisation');
+    const email = getVal('email');
+    const phone = getVal('phone');
+    const service = getVal('service') || 'Not sure yet';
+    const timeline = getVal('timeline') || 'Exploring';
+    const message = getVal('message');
+
+    const subject = `Project Enquiry: ${service} — ${name}${organisation ? ` (${organisation})` : ''}`;
+    const buildMailtoUrl = brief => {
+      const bodyLines = [
+        'Hello Yuevaan IT Consultancy,',
+        '',
+        `Name: ${name}`,
+        organisation ? `Organisation: ${organisation}` : null,
+        `Email: ${email}`,
+        phone ? `Phone: ${phone}` : null,
+        `Service: ${service}`,
+        `Timeline: ${timeline}`,
+        '',
+        'Project Brief:',
+        brief,
+      ].filter(line => line !== null);
+      return `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+    };
+
+    const MAX_MAILTO_LEN = 1900;
+    const TRUNC_NOTE = '\n\n[Truncated for email link limit — please attach or paste the rest]';
+    let brief = message;
+    let mailtoUrl = buildMailtoUrl(brief);
+    let wasTruncated = false;
+    while (mailtoUrl.length > MAX_MAILTO_LEN && brief.length > 40) {
+      wasTruncated = true;
+      brief = brief.slice(0, Math.max(40, brief.length - Math.ceil((mailtoUrl.length - MAX_MAILTO_LEN) / 2) - 20)).trimEnd();
+      mailtoUrl = buildMailtoUrl(brief + TRUNC_NOTE);
     }
-    if (!endpointUrl || endpointUrl.origin !== window.location.origin) {
-      status.textContent = 'Invalid form endpoint configuration.';
-      status.classList.add('error');
-      return;
-    }
-
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 12000);
-
-    isSubmitting = true;
-    if (submitBtn) submitBtn.disabled = true;
-    status.classList.remove('error');
-    status.textContent = 'Sending…';
 
     try {
-      const res = await fetch(endpointUrl.href, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'X-Requested-With': 'XMLHttpRequest',
-        },
-        credentials: 'same-origin',
-        redirect: 'error',
-        body: new FormData(form),
-        signal: controller.signal,
-      });
-      if (!res.ok) throw new Error(res.statusText);
-
       lastSubmittedAt = Date.now();
-      form.reset();
-      status.textContent = 'Thanks — we will reply within one working day.';
+      window.location.href = mailtoUrl;
+      showFormToast(
+        wasTruncated
+          ? 'Email draft opened (long message shortened) — attach or paste the rest before sending.'
+          : 'Email draft opened — press Send in your mail app.',
+        false
+      );
     } catch {
-      // Never leave someone stuck: give them a route that does not depend on us.
-      status.textContent =
-        'That did not send. Email info@yuevaanconsultancy.bt or message us on WhatsApp.';
-      status.classList.add('error');
-    } finally {
-      clearTimeout(timeoutId);
-      isSubmitting = false;
-      if (submitBtn) submitBtn.disabled = false;
+      showFormToast('Failed to open your email app. Please email info@yuevaanconsultancy.bt.', true);
     }
   });
 }

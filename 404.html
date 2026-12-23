@@ -12,12 +12,15 @@
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'none'; frame-src 'none'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="theme-color" content="#061829">
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-  <link rel="stylesheet" href="fonts/fonts.css">
-  <script src="theme-init.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <script src="/theme-init.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/chatbot/chatbot.css">
+  <script src="/script.js" defer></script>
+  <script src="/chatbot/knowledge.js" defer></script>
+  <script src="/chatbot/chatbot.js" defer></script>
 </head>
 
 <body>
@@ -25,28 +28,49 @@
 
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a class="brand" href="./" aria-label="Yuevaan IT Consultancy — home">
+      <a class="brand" href="/" aria-label="Yuevaan IT Consultancy — home">
         <picture>
-          <source srcset="images/yuevaanlogo-removebg-preview.webp" type="image/webp">
-          <img src="images/yuevaanlogo-removebg-preview.png" alt="" width="38" height="38" decoding="async" data-hide-on-error>
+          <source srcset="/images/yuevaanlogo-removebg-preview.webp" type="image/webp">
+          <img src="/images/yuevaanlogo-removebg-preview.png" alt="" width="38" height="38" decoding="async"
+            data-hide-on-error>
         </picture>
         <span class="brand-txt">Yuevaan<span>IT Consultancy</span></span>
       </a>
       <nav class="nav" id="nav" aria-label="Main">
-        <a href="./#services">Services</a>
-        <a href="./#portfolio">Portfolio</a>
-        <a href="./#approach">Approach</a>
-        <a href="./#contact">Contact</a>
+        <a href="/#services">Services</a>
+        <a href="/#portfolio">Portfolio</a>
+        <a href="/#approach">Approach</a>
+        <a href="/#contact">Contact</a>
       </nav>
       <div class="topbar-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch light or dark theme" aria-pressed="true" title="Switch light / dark theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="8.5" />
-            <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch light or dark theme"
+          aria-pressed="true" title="Switch light / dark theme">
+          <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+            focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+            focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
-        <a class="btn btn-primary" href="./#contact">Start a project <span class="btn-arrow" aria-hidden="true">→</span></a>
-        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+        <a class="btn btn-primary" href="/#contact"><span>Start a project</span><svg class="btn-arrow" width="15"
+            height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"
+          aria-label="Open navigation menu">
+          <span class="menu-icon" aria-hidden="true">
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+          </span>
+        </button>
       </div>
     </div>
   </header>
@@ -56,11 +80,12 @@
       <div class="not-found-inner">
         <p class="not-found-code">Error 404</p>
         <h1 id="not-found-title">This page isn't here.</h1>
-        <p>The link may have moved or been mistyped. Explore our software engineering services and portfolio in Bhutan, or get in touch with our team in Thimphu.</p>
+        <p>The link may have moved or been mistyped. Explore our software engineering services and portfolio in Bhutan,
+          or get in touch with our team in Thimphu.</p>
         <div class="not-found-actions">
-          <a class="btn btn-primary" href="./">Back to homepage <span class="btn-arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-line" href="./#portfolio">View portfolio</a>
-          <a class="btn btn-line" href="./#contact">Contact us</a>
+          <a class="btn btn-primary" href="/">Back to homepage <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-line" href="/#portfolio">View portfolio</a>
+          <a class="btn btn-line" href="/#contact">Contact us</a>
         </div>
       </div>
     </section>
@@ -70,14 +95,16 @@
     <div class="shell">
       <div class="foot-grid">
         <div>
-          <a class="foot-brand" href="./" aria-label="Yuevaan IT Consultancy — home">
+          <a class="foot-brand" href="/" aria-label="Yuevaan IT Consultancy — home">
             <picture>
-              <source srcset="images/yuevaanlogo-removebg-preview.webp" type="image/webp">
-              <img src="images/yuevaanlogo-removebg-preview.png" alt="" width="38" height="38" loading="lazy" decoding="async" data-hide-on-error>
+              <source srcset="/images/yuevaanlogo-removebg-preview.webp" type="image/webp">
+              <img src="/images/yuevaanlogo-removebg-preview.png" alt="" width="38" height="38" loading="lazy"
+                decoding="async" data-hide-on-error>
             </picture>
             <span class="brand-txt">Yuevaan<span>IT Consultancy</span></span>
           </a>
-          <p class="foot-about">Bhutan's leading software development company delivering innovative web, mobile, ERP and cloud infrastructure solutions since 2017.</p>
+          <p class="foot-about">Bhutan's leading software development company delivering innovative web, mobile, ERP and
+            cloud infrastructure solutions since 2017.</p>
           <ul class="social-list">
             <li>
               <a class="social-link" href="https://www.facebook.com/yuevaanconsultancy" target="_blank"
@@ -133,21 +160,21 @@
         <div>
           <p class="foot-heading">Services</p>
           <ul>
-            <li><a href="./#services">Web Application Development</a></li>
-            <li><a href="./#services">Mobile App Development</a></li>
-            <li><a href="./#services">Cloud &amp; Migration</a></li>
-            <li><a href="./#services">IT Infrastructure &amp; Networking</a></li>
-            <li><a href="./#services">ERP Implementation</a></li>
-            <li><a href="./#services">System Integration</a></li>
+            <li><a href="/#services">Web Application Development</a></li>
+            <li><a href="/#services">Mobile App Development</a></li>
+            <li><a href="/#services">Cloud &amp; Migration</a></li>
+            <li><a href="/#services">IT Infrastructure &amp; Networking</a></li>
+            <li><a href="/#services">ERP Implementation</a></li>
+            <li><a href="/#services">System Integration</a></li>
           </ul>
         </div>
         <div>
           <p class="foot-heading">Company</p>
           <ul>
-            <li><a href="./#approach">About Us</a></li>
-            <li><a href="./#portfolio">Featured Projects</a></li>
-            <li><a href="./#services">What We Deliver</a></li>
-            <li><a href="./#contact">Contact Us</a></li>
+            <li><a href="/#approach">About Us</a></li>
+            <li><a href="/#portfolio">Featured Projects</a></li>
+            <li><a href="/#services">What We Deliver</a></li>
+            <li><a href="/#contact">Contact Us</a></li>
           </ul>
         </div>
         <div>
@@ -156,19 +183,45 @@
             <li><a href="tel:+97517585383">+975-17585383</a></li>
             <li><a href="tel:+97502341120">+975-02-341120</a></li>
             <li><a href="mailto:info@yuevaanconsultancy.bt">info@yuevaanconsultancy.bt</a></li>
-            <li class="foot-addr">NPPF Building, Rabten Lam<br>Block A, Site A, Floor No: 2nd &amp; 3rd<br>Thimphu, Bhutan</li>
+            <li class="foot-addr">NPPF Building, Rabten Lam<br>Block A, Site A, Floor No: 2nd &amp; 3rd<br>Thimphu,
+              Bhutan</li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
         <span>© 2026 Yuevaan IT Consultancy. All rights reserved.</span>
         <span>
-          <a href="privacy.html">Privacy Policy</a> ·
-          <a href="terms.html">Terms of Service</a>
+          <a href="/privacy.html">Privacy Policy</a> ·
+          <a href="/terms.html">Terms of Service</a>
         </span>
       </div>
     </div>
   </footer>
+
+  <div class="ai-chat-root" id="aiChatRoot">
+    <a class="chat-fab" id="chatFab" href="/#contact" aria-label="Open Yuevaan AI Assistant" aria-haspopup="dialog"
+      aria-expanded="false" aria-controls="aiChatPanel">
+      <span class="chat-fab-icons" aria-hidden="true">
+        <svg class="chat-fab-icon chat-fab-icon-open" viewBox="0 0 24 24" width="26" height="26" fill="none"
+          stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+          focusable="false">
+          <path d="M12 8V5" />
+          <circle cx="12" cy="3.8" r="1.2" fill="currentColor" stroke="none" />
+          <rect x="4" y="8" width="16" height="12" rx="3.5" />
+          <path d="M2 13.5h2M20 13.5h2" />
+          <circle cx="9.5" cy="13.3" r="1.15" fill="currentColor" stroke="none" />
+          <circle cx="14.5" cy="13.3" r="1.15" fill="currentColor" stroke="none" />
+          <path d="M9.5 16.8c.7.6 1.5.9 2.5.9s1.8-.3 2.5-.9" />
+        </svg>
+        <svg class="chat-fab-icon chat-fab-icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none"
+          stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+          focusable="false">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </span>
+    </a>
+  </div>
 </body>
 
 </html>

@@ -19,3 +19,7 @@ credentials.json
 
 # Dependencies & local build artifacts
 node_modules/
+
+# Raw 3D design sources (never publish on GitHub Pages)
+videos/source/
+*.blend

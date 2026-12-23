@@ -35,3 +35,11 @@ window.addEventListener(
   true
 );
 
+// Failsafe: if script.js fails to load or throws, never leave the preloader covering the page
+setTimeout(() => {
+  const preloader = document.getElementById('preloader');
+  if (preloader && !preloader.classList.contains('is-done')) {
+    preloader.remove();
+  }
+}, 4500);
+
