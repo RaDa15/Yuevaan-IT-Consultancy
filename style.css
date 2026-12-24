@@ -973,121 +973,6 @@ body.has-hero .topbar.is-menu-open {
   margin-top: 0;
 }
 
-/* ---------- signature: floating 4-card solutions showcase ---------- */
-.hero-showcase {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px 22px;
-  align-items: start;
-  padding: 8px 0;
-}
-
-.hcard {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 26px 24px 24px;
-  border-radius: 4px;
-  background: var(--logo-white);
-  border: 1px solid var(--stone-2);
-  box-shadow: 0 12px 28px rgba(7, 17, 29, 0.06);
-  text-decoration: none;
-  color: var(--ink);
-  transition:
-    border-color .24s ease,
-    background .24s ease,
-    box-shadow .24s ease;
-  will-change: transform;
-}
-
-.hcard-erp {
-  margin-top: 0;
-  animation: heroFloatA 5.8s ease-in-out infinite;
-}
-
-.hcard-web {
-  margin-top: 32px;
-  animation: heroFloatB 6.4s ease-in-out -1.5s infinite;
-}
-
-.hcard-mobile {
-  margin-left: 16px;
-  margin-top: -6px;
-  animation: heroFloatB 6.0s ease-in-out -2.9s infinite;
-}
-
-.hcard-cloud {
-  margin-right: 10px;
-  margin-top: 10px;
-  animation: heroFloatA 6.6s ease-in-out -4.2s infinite;
-}
-
-@keyframes heroFloatA {
-
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translate3d(0, -10px, 0);
-  }
-}
-
-@keyframes heroFloatB {
-
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translate3d(0, -8px, 0);
-  }
-}
-
-.hcard-icon {
-  margin-bottom: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  filter: drop-shadow(0 4px 10px rgba(7, 17, 29, 0.10));
-  transition: transform .25s var(--ease-out);
-}
-
-.hcard h3 {
-  font-family: var(--display);
-  font-weight: 700;
-  font-stretch: 104%;
-  font-size: 1.2rem;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin: 0 0 6px;
-}
-
-.hcard p {
-  margin: 0;
-  font-size: .9rem;
-  color: var(--muted);
-  line-height: 1.45;
-}
-
-.hcard:hover,
-.hcard:focus-visible {
-  background: var(--logo-white);
-  border-color: var(--logo-blue);
-  box-shadow: 0 18px 38px rgba(7, 17, 29, 0.11);
-}
-
-.hcard:hover .hcard-icon,
-.hcard:focus-visible .hcard-icon {
-  transform: translateY(-2px);
-}
-
 /* ---------- clients ticker ---------- */
 .clients {
   background: var(--stone);
@@ -1614,20 +1499,8 @@ section {
   background: #04162B;
   color: var(--logo-white);
   padding: clamp(38px, 4.8vw, 56px) 0 clamp(28px, 3.8vw, 44px);
-  border-top: 1px solid rgba(77, 149, 201, 0.28);
-  border-bottom: 1px solid rgba(77, 149, 201, 0.28);
-}
-
-.services::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--logo-blue), var(--logo-green), var(--logo-blue-bright));
-  opacity: 0.88;
-  pointer-events: none;
+  border-top: 1px solid var(--stone-2);
+  border-bottom: 1px solid var(--stone-2);
 }
 
 .services .sec-head {
@@ -2571,10 +2444,11 @@ section {
 footer {
   background: var(--ink);
   color: rgba(255, 255, 255, 0.72);
-  padding: 68px 0 32px;
+  padding: 68px 0 0;
   font-size: .92rem;
   border-top: 1px solid rgba(38, 152, 240, 0.24);
   position: relative;
+  overflow: hidden;
 }
 
 .foot-brand {
@@ -2708,6 +2582,27 @@ footer {
   color: var(--logo-blue-bright);
 }
 
+.foot-wordmark {
+  margin: 28px 0 0;
+  width: 100%;
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 108%;
+  font-size: clamp(1.2rem, 6.6vw, 7.6rem);
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.06);
+  user-select: none;
+  pointer-events: none;
+  transform: translateY(14%);
+}
+
+.foot-wordmark span {
+  color: rgba(38, 152, 240, 0.09);
+}
+
 /* ---------- scroll reveal ----------
    Scoped under html.js so content stays 100% visible if scripts are blocked. */
 html.js .reveal {
@@ -2734,26 +2629,6 @@ html.js .reveal[data-reveal="scale"] {
 html.js .reveal.in {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-}
-
-/* Keep table-row display intact for border-collapse while animating cells */
-html.js tr.reveal {
-  opacity: 1;
-  transform: none;
-  will-change: auto;
-}
-
-html.js tr.reveal td {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition:
-    opacity .64s var(--ease-out) var(--reveal-delay, 0ms),
-    transform .64s var(--ease-out) var(--reveal-delay, 0ms);
-}
-
-html.js tr.reveal.in td {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
 }
 
 html.js .reveal:not(.in) .eyebrow::before,
@@ -2860,13 +2735,6 @@ html.js .phase.reveal:not(.in)::before {
 
   .proj-grid {
     grid-template-columns: 1fr;
-  }
-
-  .wtable th:nth-child(3),
-  .wtable td:nth-child(3),
-  .wtable th:nth-child(4),
-  .wtable td:nth-child(4) {
-    display: none
   }
 
   .two {
@@ -3013,8 +2881,7 @@ html.js .phase.reveal:not(.in)::before {
     display: none !important
   }
 
-  html.js .reveal,
-  html.js tr.reveal td {
+  html.js .reveal {
     opacity: 1;
     transform: none
   }
@@ -3022,10 +2889,6 @@ html.js .phase.reveal:not(.in)::before {
   html.js .phase.reveal:not(.in)::before,
   html.js .reveal:not(.in) .eyebrow::before,
   html.js .eyebrow.reveal:not(.in)::before {
-    transform: none
-  }
-
-  .hcard {
     transform: none
   }
 

@@ -17,7 +17,24 @@
   const WHATSAPP_URL = KB.whatsappUrl || 'https://wa.me/97517585383';
   const OFFICE_TZ = KB.officeTimezone || 'Asia/Thimphu';
   const isHomePage = Boolean(document.getElementById('portfolioGrid') && document.getElementById('enquiry'));
-  const sectionHref = id => (isHomePage ? `#${id}` : `./#${id}`);
+  const rootPrefix = (() => {
+    try {
+      if (window.location && window.location.protocol === 'file:') return '';
+      const scriptEl = document.currentScript ||
+        Array.from(document.querySelectorAll('script[src]')).find(s => /chatbot\/chatbot\.js/.test(s.src || ''));
+      if (scriptEl && scriptEl.src) {
+        const resolved = new URL('../', scriptEl.src);
+        if (!window.location || resolved.origin === window.location.origin) {
+          return resolved.pathname.endsWith('/') ? resolved.pathname : `${resolved.pathname}/`;
+        }
+      }
+      return '/';
+    } catch {
+      return '';
+    }
+  })();
+  const pageHref = path => `${rootPrefix}${path}`;
+  const sectionHref = id => (isHomePage ? `#${id}` : `${rootPrefix || './'}#${id}`);
 
   /* ---------- 1. Live Bhutan office hours ---------- */
   const isOfficeOpen = () => {
@@ -175,7 +192,11 @@
       if (act.whatsapp) {
         return { label: act.label, href: buildWhatsAppUrl(recentQuestions), whatsapp: true };
       }
-      const href = act.section ? sectionHref(act.section) : act.href;
+      const href = act.section
+        ? sectionHref(act.section)
+        : (act.href === 'privacy.html' || act.href === 'terms.html')
+          ? pageHref(act.href)
+          : act.href;
       return {
         label: act.label,
         href,
@@ -386,7 +407,7 @@
 
   const makeBrandLogoImg = size => {
     const img = document.createElement('img');
-    img.src = 'images/yuevaanlogo-removebg-preview.webp';
+    img.src = pageHref('images/yuevaanlogo-removebg-preview.webp');
     img.alt = '';
     img.width = size;
     img.height = size;
@@ -394,7 +415,7 @@
     img.addEventListener(
       'error',
       () => {
-        img.src = 'images/yuevaanlogo-removebg-preview.png';
+        img.src = pageHref('images/yuevaanlogo-removebg-preview.png');
       },
       { once: true }
     );
@@ -507,7 +528,7 @@
   const footNote = document.createElement('p');
   footNote.className = 'chat-foot-note';
   const privLink = document.createElement('a');
-  privLink.href = 'privacy.html';
+  privLink.href = pageHref('privacy.html');
   privLink.textContent = 'Privacy';
   const waLink = document.createElement('a');
   waLink.href = buildWhatsAppUrl([]);
@@ -535,8 +556,9 @@
     return (
       href.startsWith('#') ||
       href.startsWith('./#') ||
-      href === 'privacy.html' ||
-      href === 'terms.html' ||
+      (rootPrefix !== '' && href.startsWith(`${rootPrefix}#`)) ||
+      href === pageHref('privacy.html') ||
+      href === pageHref('terms.html') ||
       href === WHATSAPP_URL ||
       href.startsWith(`${WHATSAPP_URL}?text=`) ||
       href === `mailto:${KB.emailPrimary}` ||

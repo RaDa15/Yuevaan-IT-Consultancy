@@ -159,3 +159,51 @@ for (const [query, expected] of cases) {
 }
 
 console.log(`Passed ${cases.length}/${cases.length} chatbot exact, fuzzy & fallback tests.`);
+
+// Nested 404 URL path check: chatbot assets & links must resolve from site root, not relative subpath
+{
+  const root404 = new MockElement('div');
+  const fab404 = new MockElement('a');
+  root404.appendChild(fab404);
+  const sandbox404 = {
+    window: {
+      location: { protocol: 'https:', origin: 'https://yuevaanconsultancy.bt', pathname: '/blog/missing' },
+      matchMedia: () => ({ matches: true }),
+    },
+    document: {
+      currentScript: { src: 'https://yuevaanconsultancy.bt/chatbot/chatbot.js' },
+      getElementById: id => ({ aiChatRoot: root404, chatFab: fab404 }[id] || null),
+      createElement: tag => new MockElement(tag),
+      createElementNS: (_ns, tag) => new MockElement(tag),
+      createTextNode: txt => ({ textContent: String(txt) }),
+      addEventListener: () => {},
+      querySelectorAll: () => [],
+    },
+    navigator: { clipboard: { writeText: async () => {} } },
+    URL,
+    Intl,
+    Date,
+    Uint16Array,
+    encodeURIComponent,
+    setTimeout,
+    clearTimeout,
+    setInterval: () => 0,
+    requestAnimationFrame: fn => fn(),
+    console,
+  };
+  vm.runInNewContext(kbSrc, sandbox404);
+  vm.runInNewContext(botSrc, sandbox404);
+
+  const panel404 = root404.children.find(c => c.id === 'aiChatPanel');
+  const allNodes = [];
+  const collect = n => { if (n instanceof MockElement) { allNodes.push(n); n.children.forEach(collect); } };
+  collect(panel404);
+
+  const logoImg = allNodes.find(n => n.tagName === 'IMG');
+  const contactAnchor = allNodes.find(n => n.tagName === 'A' && n.href.includes('#contact'));
+  const privacyAnchor = allNodes.find(n => n.tagName === 'A' && n.href.includes('privacy.html'));
+  assert.equal(logoImg.src, '/images/yuevaanlogo-removebg-preview.webp', '404 chatbot avatar must be root-relative');
+  assert.equal(contactAnchor.href, '/#contact', '404 chatbot contact link must be root-relative');
+  assert.equal(privacyAnchor.href, '/privacy.html', '404 chatbot privacy link must be root-relative');
+  console.log('Passed nested 404 root-relative chatbot path checks.');
+}
