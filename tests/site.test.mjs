@@ -95,7 +95,7 @@ const scriptSrc = read('script.js');
     service: { value: 'Web application' },
     timeline: { value: 'Within 3 months' },
     message: { value: 'We need a national registry portal for citizen services.' },
-    company_url: { value: '' },
+    _honey: { value: '' },
   };
 
   let formValid = true;
@@ -164,6 +164,7 @@ const scriptSrc = read('script.js');
     clearTimeout: () => {},
     Event: class { constructor(t) { this.type = t; } },
     Date: FakeDate,
+    Intl,
     fetch: async (url, opts) => {
       fetchCalls.push({ url, opts });
       if (!nextFetchOk) throw new Error('Network error');
@@ -190,10 +191,10 @@ const scriptSrc = read('script.js');
   assert.equal(prevPct, 100, 'Preloader should reach 100%');
 
   // Verify honeypot silently drops submission
-  fields.company_url.value = 'https://spam.example';
+  fields._honey.value = 'https://spam.example';
   await formListeners.submit[0]({ preventDefault: () => {} });
   assert.equal(fetchCalls.length, 0, 'Honeypot submission must not send fetch');
-  fields.company_url.value = '';
+  fields._honey.value = '';
 
   // Verify empty service/timeline placeholder is rejected
   fields.service.value = '';
@@ -214,11 +215,28 @@ const scriptSrc = read('script.js');
   assert.equal(fetchCalls.length, 2);
   assert.equal(fetchCalls[1].url, 'https://formsubmit.co/ajax/tech@yuevaanconsultancy.bt');
   const sentBody = JSON.parse(fetchCalls[1].opts.body);
-  assert.equal(sentBody.name, 'Karma Dorji');
+  assert.equal(sentBody.From, 'Karma Dorji — Ministry of IT');
+  assert.equal(sentBody.Email, 'karma@gov.bt');
   assert.equal(sentBody._replyto, 'karma@gov.bt');
-  assert.equal(sentBody.service, 'Web application');
-  assert.equal(sentBody.timeline, 'Within 3 months');
-  assert.equal(formResetCalled, true, 'Successful submit must reset form');
+  assert.equal(sentBody.Service, 'Web application');
+  assert.equal(sentBody.Timeline, 'Within 3 months');
+  assert.equal(sentBody._template, 'basic');
+  assert.ok(sentBody['Received At'].includes('Bhutan Time'));
+  assert.equal(formResetCalled, true, 'Successful submit must reset form when fields are unchanged');
+
+  // Verify editing a field while request is pending prevents form.reset() from erasing user edits
+  formResetCalled = false;
+  fakeNow += 5000;
+  let releaseFetch;
+  sandbox.fetch = (url, opts) => new Promise(resolve => {
+    fetchCalls.push({ url, opts });
+    releaseFetch = () => resolve({ ok: true, json: async () => ({ success: 'true' }) });
+  });
+  const pendingSubmit = formListeners.submit[0]({ preventDefault: () => {} });
+  fields.message.value = 'Updated draft message typed while sending';
+  releaseFetch();
+  await pendingSubmit;
+  assert.equal(formResetCalled, false, 'Successful submit must not reset form if user edited fields mid-flight');
 }
 
 /* ---------- 3. Cross-page HTML sync & 404 root-relative path check ---------- */

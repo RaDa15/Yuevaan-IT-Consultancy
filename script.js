@@ -1526,7 +1526,7 @@ if (form) {
     }
 
     // Honeypot — a bot fills every field it finds, a person never sees this one.
-    const honeypot = form.elements.namedItem('company_url');
+    const honeypot = form.elements.namedItem('_honey');
     if (honeypot && honeypot.value !== '') return;
 
     if (Date.now() - lastSubmittedAt < 3000) {
@@ -1563,18 +1563,37 @@ if (form) {
     const timeline = getVal('timeline');
     const message = getVal('message');
 
+    const submittedSnapshot = { name, organisation, email, phone, service, timeline, message };
+    const fieldsUnchanged = () =>
+      Object.entries(submittedSnapshot).every(([k, v]) => getVal(k) === v);
+
     const subject = `Project Enquiry: ${service} — ${name}${organisation ? ` (${organisation})` : ''}`;
+    let submittedBtt = '';
+    try {
+      submittedBtt = `${new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Thimphu',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }).format(new Date())} (Bhutan Time)`;
+    } catch {
+      submittedBtt = new Date().toUTCString();
+    }
+
     const payload = {
-      name,
-      organisation: organisation || 'Not provided',
-      email,
-      phone: phone || 'Not provided',
-      service,
-      timeline,
-      message,
+      From: organisation ? `${name} — ${organisation}` : name,
+      Email: email,
+      Phone: phone || 'Not provided',
+      Service: service,
+      Timeline: timeline,
+      Message: message,
+      'Received At': submittedBtt,
       _subject: subject,
       _replyto: email,
-      _template: 'table',
+      _template: 'basic',
       _captcha: 'false',
       _honey: '',
     };
@@ -1616,7 +1635,7 @@ if (form) {
       }
 
       lastSubmittedAt = Date.now();
-      form.reset();
+      if (fieldsUnchanged()) form.reset();
       showFormToast('Enquiry sent successfully! We will reply within one working day.', false);
     } catch {
       showFormToast('Failed to send enquiry. Please email tech@yuevaanconsultancy.bt or message us on WhatsApp.', true);

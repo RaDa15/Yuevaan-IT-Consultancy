@@ -38,7 +38,7 @@ This repository contains the static corporate website for **Yuevaan IT Consultan
    - Zero inline scripts, zero `on*` handlers, zero `.innerHTML` writes, and zero browser storage writes from `chatbot/`.
 2. **TB-2 — Enquiry Form (`index.html`, `script.js`):**
    - Delivers enquiries to `tech@yuevaanconsultancy.bt` via FormSubmit AJAX (`https://formsubmit.co/ajax/tech@yuevaanconsultancy.bt`) with a native POST fallback, disclosed in `privacy.html`.
-   - Enforces dynamic `form.noValidate = true` (native HTML5 validation stays active without JS), `window.self !== window.top` framing refusal, honeypot drop (`company_url`), 3-second cooldown, 12-second timeout, input trimming, and required service/timeline allowlists.
+   - Enforces dynamic `form.noValidate = true` (native HTML5 validation stays active without JS), `window.self !== window.top` framing refusal, honeypot drop (`_honey`), 3-second cooldown, 12-second timeout, input trimming, and required service/timeline allowlists.
 3. **TB-3 — Third-Party Embeds & External Links:**
    - Zero Google Fonts requests (all fonts self-hosted under `/fonts`).
    - Lazy Google Maps `<iframe>` on `index.html` only (`referrerpolicy="no-referrer"`, cross-origin `sandbox`), disclosed in `privacy.html`.
@@ -52,6 +52,7 @@ This repository contains the static corporate website for **Yuevaan IT Consultan
 
 Because **GitHub Pages does not serve custom HTTP response headers** (it ignores `_headers` files), verify these external controls outside the repository:
 
-1. **HTTP Security Headers (Optional via Cloudflare DNS Proxy):** If you want server-enforced `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, and `Permissions-Policy`, proxy `yuevaanconsultancy.bt` through Cloudflare's free tier and attach Response Header Transform Rules.
-2. **DNS, HTTPS & Email Auth:** Enforce HTTPS on `https://yuevaanconsultancy.bt/` in GitHub Pages settings, and configure SPF, DKIM, and DMARC (`p=quarantine` or `reject`) for `yuevaanconsultancy.bt`.
-3. **GitHub Governance:** Enable 2FA and branch protection on `main` in the repository settings.
+1. **FormSubmit Activation & Delivery Check (Prerequisite):** Confirm FormSubmit (`formsubmit.co`) is activated for `tech@yuevaanconsultancy.bt` via its one-time activation email, and verify that a synthetic test enquiry submitted from the production origin arrives in the `tech@yuevaanconsultancy.bt` inbox with the expected `Reply-To` header.
+2. **HTTP Security Headers (Optional via Cloudflare DNS Proxy):** If you want server-enforced `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, and `Permissions-Policy`, proxy `yuevaanconsultancy.bt` through Cloudflare's free tier and attach Response Header Transform Rules.
+3. **DNS, HTTPS & Email Auth:** Enforce HTTPS on `https://yuevaanconsultancy.bt/` in GitHub Pages settings, and configure SPF, DKIM, and DMARC (`p=quarantine` or `reject`) for `yuevaanconsultancy.bt`.
+4. **GitHub Governance:** Enable 2FA and branch protection on `main` in the repository settings.
