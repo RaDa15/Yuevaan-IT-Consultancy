@@ -24,7 +24,7 @@ This repository contains the static corporate website for **Yuevaan IT Consultan
 | Asset | Confidentiality | Integrity | Availability | Notes |
 | :--- | :---: | :---: | :---: | :--- |
 | **Visitor DOM & Browser Execution Context** | Medium | **High** | Medium | Prevent XSS, CSS injection, and deceptive framing on `yuevaanconsultancy.bt`. |
-| **Visitor Enquiry Input** (`name`, `organisation`, `email`, `phone`, `service`, `timeline`, `message`) | **High** | **High** | Medium | Validated client-side in `script.js` and handed directly to the visitor's email app via `mailto:info@yuevaanconsultancy.bt` (no server storage or third-party form relay). |
+| **Visitor Enquiry Input** (`name`, `organisation`, `email`, `phone`, `service`, `timeline`, `message`) | **High** | **High** | Medium | Validated client-side in `script.js` and delivered via FormSubmit AJAX (`https://formsubmit.co/ajax/tech@yuevaanconsultancy.bt`) to `tech@yuevaanconsultancy.bt` with `Reply-To` set to the sender. |
 | **Brand Content & Public Static Assets** | Public | **High** | Medium | Maintain repository integrity, accurate contact links (`info@yuevaanconsultancy.bt`, WhatsApp, LinkedIn), and clean public portfolio/legal pages. |
 | **Client Theme Preference (`localStorage['yv-theme']`)** | Public | Low | Low | Non-sensitive `'light' \| 'dark'` UI preference only (`theme-init.js`, `script.js`). The chatbot writes zero browser storage. |
 
@@ -34,11 +34,11 @@ This repository contains the static corporate website for **Yuevaan IT Consultan
 
 1. **TB-1 — Static Frontend (`index.html`, `privacy.html`, `terms.html`, `404.html`, `theme-init.js`, `script.js`, `chatbot/*`):**
    - Strict `<meta>` CSP on all 4 pages (`default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'`).
-   - `index.html` additionally allows `media-src 'self'`, `frame-src https://www.google.com/maps/embed`, and `form-action 'self' mailto:`. Secondary pages lock down `media-src 'none'`, `frame-src 'none'`, and `form-action 'self'`.
+   - `index.html` additionally allows `media-src 'self'`, `frame-src https://www.google.com/maps/embed`, `connect-src 'self' https://formsubmit.co`, and `form-action 'self' https://formsubmit.co`. Secondary pages lock down `media-src 'none'`, `frame-src 'none'`, `connect-src 'self'`, and `form-action 'self'`.
    - Zero inline scripts, zero `on*` handlers, zero `.innerHTML` writes, and zero browser storage writes from `chatbot/`.
 2. **TB-2 — Enquiry Form (`index.html`, `script.js`):**
-   - 100% client-side `mailto:info@yuevaanconsultancy.bt` with no backend API or third-party relay.
-   - Enforces dynamic `form.noValidate = true` (native HTML5 validation stays active without JS), `window.self !== window.top` framing refusal, honeypot drop (`company_url`), 3-second cooldown, input trimming, service/timeline allowlists, and a 1,900-character `mailto:` URL cap so email clients never silently drop long briefs.
+   - Delivers enquiries to `tech@yuevaanconsultancy.bt` via FormSubmit AJAX (`https://formsubmit.co/ajax/tech@yuevaanconsultancy.bt`) with a native POST fallback, disclosed in `privacy.html`.
+   - Enforces dynamic `form.noValidate = true` (native HTML5 validation stays active without JS), `window.self !== window.top` framing refusal, honeypot drop (`company_url`), 3-second cooldown, 12-second timeout, input trimming, and required service/timeline allowlists.
 3. **TB-3 — Third-Party Embeds & External Links:**
    - Zero Google Fonts requests (all fonts self-hosted under `/fonts`).
    - Lazy Google Maps `<iframe>` on `index.html` only (`referrerpolicy="no-referrer"`, cross-origin `sandbox`), disclosed in `privacy.html`.

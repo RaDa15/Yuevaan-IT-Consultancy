@@ -47,7 +47,8 @@ const scriptSrc = read('script.js');
   const winListeners = {};
   const formListeners = {};
   const bodyChildren = [];
-  let navigatedUrl = '';
+  const fetchCalls = [];
+  let nextFetchOk = true;
 
   const makeEl = (id = '') => {
     const classes = new Set();
@@ -114,6 +115,7 @@ const scriptSrc = read('script.js');
     preloaderFill,
     preloaderPct,
     enquiry: enquiryForm,
+    sendBtn: makeEl('sendBtn'),
   };
 
   const win = {
@@ -124,8 +126,7 @@ const scriptSrc = read('script.js');
     innerWidth: 1280,
     innerHeight: 800,
     location: {
-      get href() { return navigatedUrl; },
-      set href(v) { navigatedUrl = String(v); },
+      href: 'https://yuevaanconsultancy.bt/',
       hash: '',
       pathname: '/',
       search: '',
@@ -163,6 +164,12 @@ const scriptSrc = read('script.js');
     clearTimeout: () => {},
     Event: class { constructor(t) { this.type = t; } },
     Date: FakeDate,
+    fetch: async (url, opts) => {
+      fetchCalls.push({ url, opts });
+      if (!nextFetchOk) throw new Error('Network error');
+      return { ok: true, json: async () => ({ success: 'true', message: 'Sent' }) };
+    },
+    AbortController,
     encodeURIComponent,
     console,
   };
@@ -184,24 +191,34 @@ const scriptSrc = read('script.js');
 
   // Verify honeypot silently drops submission
   fields.company_url.value = 'https://spam.example';
-  formListeners.submit[0]({ preventDefault: () => {} });
-  assert.equal(navigatedUrl, '', 'Honeypot submission must not open mailto:');
+  await formListeners.submit[0]({ preventDefault: () => {} });
+  assert.equal(fetchCalls.length, 0, 'Honeypot submission must not send fetch');
   fields.company_url.value = '';
 
-  // Verify normal enquiry opens mailto: without wiping form
-  formListeners.submit[0]({ preventDefault: () => {} });
-  assert.ok(navigatedUrl.startsWith('mailto:info@yuevaanconsultancy.bt?subject='), 'Valid enquiry must open mailto:');
-  assert.ok(navigatedUrl.includes('Karma%20Dorji'), 'mailto: must include trimmed name');
-  assert.equal(formResetCalled, false, 'mailto: submit must not wipe form inputs');
+  // Verify empty service/timeline placeholder is rejected
+  fields.service.value = '';
+  await formListeners.submit[0]({ preventDefault: () => {} });
+  assert.equal(fetchCalls.length, 0, 'Empty service selection must be rejected');
+  fields.service.value = 'Web application';
 
-  // Verify long message is truncated to stay under 1900 chars
+  // Verify network failure preserves form inputs (no reset)
+  nextFetchOk = false;
+  await formListeners.submit[0]({ preventDefault: () => {} });
+  assert.equal(fetchCalls.length, 1, 'Valid enquiry must call FormSubmit AJAX');
+  assert.equal(formResetCalled, false, 'Failed submit must not wipe form inputs');
+
+  // Verify successful enquiry posts JSON to FormSubmit and resets form
+  nextFetchOk = true;
   fakeNow += 5000;
-  navigatedUrl = '';
-  fields.message.value = 'Need system integration & API support! '.repeat(60);
-  formListeners.submit[0]({ preventDefault: () => {} });
-  assert.ok(navigatedUrl.startsWith('mailto:info@yuevaanconsultancy.bt?'), 'Long enquiry must still open mailto:');
-  assert.ok(navigatedUrl.length <= 1900, `mailto: URL too long (${navigatedUrl.length} chars)`);
-  assert.ok(navigatedUrl.includes('Truncated'), 'Truncated mailto: should include truncation notice');
+  await formListeners.submit[0]({ preventDefault: () => {} });
+  assert.equal(fetchCalls.length, 2);
+  assert.equal(fetchCalls[1].url, 'https://formsubmit.co/ajax/tech@yuevaanconsultancy.bt');
+  const sentBody = JSON.parse(fetchCalls[1].opts.body);
+  assert.equal(sentBody.name, 'Karma Dorji');
+  assert.equal(sentBody._replyto, 'karma@gov.bt');
+  assert.equal(sentBody.service, 'Web application');
+  assert.equal(sentBody.timeline, 'Within 3 months');
+  assert.equal(formResetCalled, true, 'Successful submit must reset form');
 }
 
 /* ---------- 3. Cross-page HTML sync & 404 root-relative path check ---------- */
@@ -217,8 +234,13 @@ const scriptSrc = read('script.js');
     assert.ok(html.includes('https://wa.me/97517585383'), `${page} missing WhatsApp link`);
     assert.ok(html.includes('id="chatFab"') && html.includes('rx="3.5"'), `${page} missing robot chat FAB`);
     assert.ok(!html.includes('id="formStatus"'), `${page} must not contain dead #formStatus`);
+    assert.ok(!html.includes('foot-wordmark'), `${page} must not contain removed .foot-wordmark`);
     assert.ok(!html.includes('blob:'), `${page} CSP must not include obsolete blob:`);
   }
+
+  // index.html selects must start unselected
+  assert.ok(contents['index.html'].includes('<option value="" selected disabled>Select a service</option>'));
+  assert.ok(contents['index.html'].includes('<option value="" selected disabled>Select a timeline</option>'));
 
   // 404.html must use root-relative paths so nested missing URLs render properly
   const notFound = contents['404.html'];

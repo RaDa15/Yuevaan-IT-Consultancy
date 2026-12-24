@@ -2444,11 +2444,10 @@ section {
 footer {
   background: var(--ink);
   color: rgba(255, 255, 255, 0.72);
-  padding: 68px 0 0;
+  padding: 68px 0 32px;
   font-size: .92rem;
   border-top: 1px solid rgba(38, 152, 240, 0.24);
   position: relative;
-  overflow: hidden;
 }
 
 .foot-brand {
@@ -2580,28 +2579,6 @@ footer {
 
 .foot-bottom a:hover {
   color: var(--logo-blue-bright);
-}
-
-.foot-wordmark {
-  margin: 28px 0 0;
-  width: 100%;
-  text-align: center;
-  font-family: var(--display);
-  font-weight: 800;
-  font-stretch: 108%;
-  font-size: clamp(1.2rem, 6.6vw, 7.6rem);
-  line-height: 0.78;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  color: rgba(255, 255, 255, 0.06);
-  -webkit-user-select: none;
-  user-select: none;
-  pointer-events: none;
-  transform: translateY(14%);
-}
-
-.foot-wordmark span {
-  color: rgba(38, 152, 240, 0.09);
 }
 
 /* ---------- scroll reveal ----------

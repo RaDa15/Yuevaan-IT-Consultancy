@@ -1438,10 +1438,10 @@ if (portfolioFilters && portfolioGrid) {
   });
 }
 
-/* ---------- 5. enquiry form (direct mailto: + pre-filled WhatsApp fallback) ----------
-   100% static-host friendly (GitHub Pages / local files) with zero third-party relays:
-   validates all inputs strictly, opens the visitor's email app pre-addressed to
-   info@yuevaanconsultancy.bt, and provides a 1-click pre-filled WhatsApp fallback. */
+/* ---------- 5. enquiry form (direct AJAX email delivery to info@yuevaanconsultancy.bt) ----------
+   Works on static GitHub Pages with zero backend or API keys via FormSubmit AJAX.
+   Validates all inputs strictly, delivers directly to info@yuevaanconsultancy.bt with
+   Reply-To set to the sender, and shows a clean success/failure toast notification. */
 const form = document.getElementById('enquiry');
 
 if (form) {
@@ -1449,7 +1449,9 @@ if (form) {
   // constraint validation intact for JS-disabled visitors and sandboxed iframes.
   form.noValidate = true;
 
-  const ENQUIRY_EMAIL = 'info@yuevaanconsultancy.bt';
+  const ENQUIRY_EMAIL = 'tech@yuevaanconsultancy.bt';
+  const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${ENQUIRY_EMAIL}`;
+  const sendBtn = document.getElementById('sendBtn');
 
   const ALLOWED_SERVICES = new Set([
     'Web application',
@@ -1468,6 +1470,7 @@ if (form) {
   ]);
 
   let lastSubmittedAt = 0;
+  let isSubmitting = false;
   let toastTimer = 0;
 
   const showFormToast = (text, isError = false) => {
@@ -1503,13 +1506,14 @@ if (form) {
     toast.append(icon, msg, close);
     clearTimeout(toastTimer);
     requestAnimationFrame(() => toast.classList.add('is-visible'));
-    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 4000);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 4500);
   };
 
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (isSubmitting) return;
 
-    // Defense-in-depth framing guard (complements server HTTP frame-ancestors / X-Frame-Options)
+    // Defense-in-depth framing guard
     let isFramed = false;
     try {
       isFramed = window.self !== window.top;
@@ -1541,11 +1545,11 @@ if (form) {
     const svcEl = form.elements.namedItem('service');
     const whenEl = form.elements.namedItem('timeline');
     const allowlistValid =
-      (!svcEl || ALLOWED_SERVICES.has(svcEl.value)) &&
-      (!whenEl || ALLOWED_TIMELINES.has(whenEl.value));
+      Boolean(svcEl && ALLOWED_SERVICES.has(svcEl.value)) &&
+      Boolean(whenEl && ALLOWED_TIMELINES.has(whenEl.value));
 
     if (!form.checkValidity() || !allowlistValid) {
-      showFormToast('Failed to send enquiry. Please fill in all required fields properly.', true);
+      showFormToast('Please fill in all required fields, including service and timeline.', true);
       form.querySelector(':invalid')?.focus();
       return;
     }
@@ -1555,50 +1559,74 @@ if (form) {
     const organisation = getVal('organisation');
     const email = getVal('email');
     const phone = getVal('phone');
-    const service = getVal('service') || 'Not sure yet';
-    const timeline = getVal('timeline') || 'Exploring';
+    const service = getVal('service');
+    const timeline = getVal('timeline');
     const message = getVal('message');
 
     const subject = `Project Enquiry: ${service} — ${name}${organisation ? ` (${organisation})` : ''}`;
-    const buildMailtoUrl = brief => {
-      const bodyLines = [
-        'Hello Yuevaan IT Consultancy,',
-        '',
-        `Name: ${name}`,
-        organisation ? `Organisation: ${organisation}` : null,
-        `Email: ${email}`,
-        phone ? `Phone: ${phone}` : null,
-        `Service: ${service}`,
-        `Timeline: ${timeline}`,
-        '',
-        'Project Brief:',
-        brief,
-      ].filter(line => line !== null);
-      return `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+    const payload = {
+      name,
+      organisation: organisation || 'Not provided',
+      email,
+      phone: phone || 'Not provided',
+      service,
+      timeline,
+      message,
+      _subject: subject,
+      _replyto: email,
+      _template: 'table',
+      _captcha: 'false',
+      _honey: '',
     };
 
-    const MAX_MAILTO_LEN = 1900;
-    const TRUNC_NOTE = '\n\n[Truncated for email link limit — please attach or paste the rest]';
-    let brief = message;
-    let mailtoUrl = buildMailtoUrl(brief);
-    let wasTruncated = false;
-    while (mailtoUrl.length > MAX_MAILTO_LEN && brief.length > 40) {
-      wasTruncated = true;
-      brief = brief.slice(0, Math.max(40, brief.length - Math.ceil((mailtoUrl.length - MAX_MAILTO_LEN) / 2) - 20)).trimEnd();
-      mailtoUrl = buildMailtoUrl(brief + TRUNC_NOTE);
+    if (window.location && window.location.protocol === 'file:') {
+      showFormToast('Form submission works on the live website — please email tech@yuevaanconsultancy.bt.', true);
+      return;
     }
 
+    isSubmitting = true;
+    const origBtnText = sendBtn ? sendBtn.textContent : '';
+    if (sendBtn) {
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Sending…';
+    }
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 12000) : 0;
+
     try {
+      const res = await fetch(FORMSUBMIT_AJAX_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined,
+      });
+
+      const data = await res.json().catch(() => ({}));
+      const ok = res.ok && (data.success === true || data.success === 'true');
+      if (!ok) {
+        if (typeof data.message === 'string' && /activat|confirm/i.test(data.message)) {
+          showFormToast('Activation email sent to tech@yuevaanconsultancy.bt — confirm it once, then resend.', true);
+          return;
+        }
+        throw new Error('Delivery failed');
+      }
+
       lastSubmittedAt = Date.now();
-      window.location.href = mailtoUrl;
-      showFormToast(
-        wasTruncated
-          ? 'Email draft opened (long message shortened) — attach or paste the rest before sending.'
-          : 'Email draft opened — press Send in your mail app.',
-        false
-      );
+      form.reset();
+      showFormToast('Enquiry sent successfully! We will reply within one working day.', false);
     } catch {
-      showFormToast('Failed to open your email app. Please email info@yuevaanconsultancy.bt.', true);
+      showFormToast('Failed to send enquiry. Please email tech@yuevaanconsultancy.bt or message us on WhatsApp.', true);
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+      isSubmitting = false;
+      if (sendBtn) {
+        sendBtn.disabled = false;
+        sendBtn.textContent = origBtnText || 'Send enquiry →';
+      }
     }
   });
 }

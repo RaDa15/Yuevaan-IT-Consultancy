@@ -11,7 +11,7 @@
   <meta name="robots" content="index, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; frame-src https://www.google.com/maps/embed; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests">
+    content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; frame-src https://www.google.com/maps/embed; connect-src 'self' https://formsubmit.co; base-uri 'self'; form-action 'self' https://formsubmit.co; object-src 'none'; upgrade-insecure-requests">
   <meta name="theme-color" content="#061829">
 
   <!-- Deliberately NOT included, and why:
@@ -49,9 +49,9 @@
   <link rel="stylesheet" href="fonts/fonts.css">
 
   <script src="theme-init.js?v=20261223"></script>
-  <link rel="stylesheet" href="style.css?v=20261224">
+  <link rel="stylesheet" href="style.css?v=20261224b">
   <link rel="stylesheet" href="chatbot/chatbot.css?v=20261223">
-  <script src="script.js?v=20261223" defer></script>
+  <script src="script.js?v=20261224c" defer></script>
   <script src="chatbot/knowledge.js?v=20261223" defer></script>
   <script src="chatbot/chatbot.js?v=20261224" defer></script>
 
@@ -1183,7 +1183,7 @@
                No hidden analytics fields, no CAPTCHA (third-party tracker in disguise).
                Spam is handled by the honeypot below plus server-side rate limiting. -->
             <form class="form reveal" data-reveal="right" id="enquiry" method="post"
-              action="mailto:info@yuevaanconsultancy.bt" enctype="text/plain">
+              action="https://formsubmit.co/tech@yuevaanconsultancy.bt">
               <div class="form-head">
                 <h3>Project Enquiry</h3>
                 <p>Share a few details and our engineering team in Thimphu will get back to you within 24 hours.</p>
@@ -1205,7 +1205,8 @@
               <div class="two">
                 <div class="field">
                   <label for="f-svc">What you need</label>
-                  <select id="f-svc" name="service">
+                  <select id="f-svc" name="service" required>
+                    <option value="" selected disabled>Select a service</option>
                     <option value="Web application">Web application</option>
                     <option value="Mobile application">Mobile application</option>
                     <option value="Cloud &amp; migration">Cloud &amp; migration</option>
@@ -1217,7 +1218,8 @@
                 </div>
                 <div class="field">
                   <label for="f-when">Timeline</label>
-                  <select id="f-when" name="timeline">
+                  <select id="f-when" name="timeline" required>
+                    <option value="" selected disabled>Select a timeline</option>
                     <option value="Tender in progress">Tender in progress</option>
                     <option value="Within 3 months">Within 3 months</option>
                     <option value="This year">This year</option>
@@ -1226,7 +1228,7 @@
                 </div>
               </div>
               <div class="field field-grow"><label for="f-msg">The problem in a few lines</label><textarea id="f-msg"
-                  name="message" required minlength="10" maxlength="1200"
+                  name="message" required minlength="10" maxlength="3000"
                   placeholder="What exists today, what should change, who uses it."></textarea></div>
 
               <!-- Honeypot: hidden from people, irresistible to bots. A filled value
@@ -1360,7 +1362,6 @@
         </span>
       </div>
     </div>
-    <div class="foot-wordmark" aria-hidden="true">Yuevaan <span>IT Consultancy</span></div>
   </footer>
 
   <div class="ai-chat-root" id="aiChatRoot">
